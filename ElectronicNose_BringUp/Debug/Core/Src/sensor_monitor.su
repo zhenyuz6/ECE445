@@ -1,0 +1,7 @@
+../Core/Src/sensor_monitor.c:30:13:AdcFailed	16	static
+../Core/Src/sensor_monitor.c:39:13:ReadAdc	48	static
+../Core/Src/sensor_monitor.c:119:13:Sht31Failed	16	static
+../Core/Src/sensor_monitor.c:139:13:ReadSht31	48	static
+../Core/Src/sensor_monitor.c:193:6:SensorMonitor_Init	8	static
+../Core/Src/sensor_monitor.c:206:6:SensorMonitor_Task	16	static
+../Core/Src/sensor_monitor.c:224:6:SensorMonitor_ReportUart	408	static

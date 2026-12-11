@@ -1,0 +1,114 @@
+{
+  "response_sample_range_inclusive": [
+    11,
+    40
+  ],
+  "slope_sample_range_inclusive": [
+    11,
+    25
+  ],
+  "units": {
+    "peak_increment": "mV above each recording's baseline",
+    "slope": "mV/sample"
+  },
+  "records": [
+    {
+      "file": "新鲜梨_1/1.csv",
+      "label": "fresh",
+      "sha256": "4abbf05ddbf9ef5a6bfe8973441924a8e536c6c13b30163227b7e507ab7b6396",
+      "features": {
+        "ch0_p95_mv": 44.39999999999998,
+        "ch0_mean_mv": 24.666666666666668,
+        "ch0_slope_mv_per_sample": 1.7714285714285714,
+        "ch0_filtered_peak_mv": 43.888888888888886,
+        "ch0_filtered_slope_mv_per_sample": 1.70515873015873,
+        "ch1_mean_mv": 23.366666666666667,
+        "ch1_slope_mv_per_sample": 2.8392857142857144,
+        "ch1_filtered_peak_mv": 34.111111111111114,
+        "ch1_filtered_slope_mv_per_sample": 2.6702380952380955,
+        "ch2_mean_mv": 20.8,
+        "ch2_slope_mv_per_sample": 2.275,
+        "ch2_filtered_peak_mv": 27.944444444444443,
+        "ch2_filtered_slope_mv_per_sample": 2.186904761904762,
+        "ch3_mean_mv": 17.166666666666668,
+        "ch3_slope_mv_per_sample": 1.4785714285714286,
+        "ch3_filtered_peak_mv": 30.833333333333332,
+        "ch3_filtered_slope_mv_per_sample": 1.4345238095238093
+      },
+      "baseline_mv": [
+        1003.0,
+        801.0,
+        1661.5,
+        1555.5
+      ],
+      "temperature_c_start_end": [
+        "30.16",
+        "30.58"
+      ],
+      "humidity_rh_pct_start_end": [
+        "24.82",
+        "27.25"
+      ],
+      "sample_count": 77
+    },
+    {
+      "file": "氧化梨_1/1.csv",
+      "label": "oxidized",
+      "sha256": "8fa3cac00c30a60d05ee4dca51c691067600fbdbb0915612183cfe6c8a0678aa",
+      "features": {
+        "ch0_p95_mv": 81.55,
+        "ch0_mean_mv": 66.83333333333333,
+        "ch0_slope_mv_per_sample": 5.428571428571429,
+        "ch0_filtered_peak_mv": 81.33333333333333,
+        "ch0_filtered_slope_mv_per_sample": 5.290079365079365,
+        "ch1_mean_mv": 51.56666666666667,
+        "ch1_slope_mv_per_sample": 3.875,
+        "ch1_filtered_peak_mv": 59.333333333333336,
+        "ch1_filtered_slope_mv_per_sample": 3.75,
+        "ch2_mean_mv": 39.46666666666667,
+        "ch2_slope_mv_per_sample": 3.607142857142857,
+        "ch2_filtered_peak_mv": 52.0,
+        "ch2_filtered_slope_mv_per_sample": 3.525,
+        "ch3_mean_mv": 56.03333333333333,
+        "ch3_slope_mv_per_sample": 4.435714285714286,
+        "ch3_filtered_peak_mv": 106.61111111111111,
+        "ch3_filtered_slope_mv_per_sample": 4.436904761904762
+      },
+      "baseline_mv": [
+        1015.0,
+        810.0,
+        1669.0,
+        1565.5
+      ],
+      "temperature_c_start_end": [
+        "30.30",
+        "30.67"
+      ],
+      "humidity_rh_pct_start_end": [
+        "25.47",
+        "29.61"
+      ],
+      "sample_count": 75
+    }
+  ],
+  "reference_replay": [
+    {
+      "file": "新鲜梨_1/1.csv",
+      "expected": "fresh",
+      "predicted": "fresh",
+      "score": 0.0
+    },
+    {
+      "file": "氧化梨_1/1.csv",
+      "expected": "oxidized",
+      "predicted": "oxidized",
+      "score": 1.0
+    }
+  ],
+  "validation": {
+    "method": "not available: one recording per class",
+    "held_out_recordings": 0,
+    "generalization_accuracy": null,
+    "scope": "Reference replay does not estimate performance on another pear or recording."
+  }
+}

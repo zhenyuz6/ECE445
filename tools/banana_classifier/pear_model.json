@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "fruit": "pear",
+  "algorithm": "reference_interpolation",
+  "status": "experimental_two_reference_rule",
+  "channel_count": 4,
+  "positive_label": "oxidized",
+  "negative_label": "fresh",
+  "default_variant": "pear_four_channel_reference",
+  "preprocessing": {
+    "baseline_points": 8,
+    "search_points": 30,
+    "minimum_rise_mv": 10,
+    "mad_multiplier": 5,
+    "consecutive_points": 3,
+    "response_points": 30,
+    "slope_points": 15,
+    "filter": {
+      "hampel_radius": 3,
+      "hampel_sigma": 3,
+      "minimum_spike_mv": 12,
+      "smooth_radius": 2
+    },
+    "exposure_start_index": 10
+  },
+  "grade_thresholds": {
+    "fresh_below": 0.5,
+    "suspect_at_or_above": 0.5
+  },
+  "grade_labels": {
+    "fresh": "fresh",
+    "normal": "uncertain",
+    "suspect_rotten": "oxidized"
+  },
+  "variants": {
+    "pear_four_channel_reference": {
+      "features": [
+        "ch0_filtered_peak_mv",
+        "ch0_slope_mv_per_sample",
+        "ch0_filtered_slope_mv_per_sample",
+        "ch1_filtered_peak_mv",
+        "ch1_slope_mv_per_sample",
+        "ch1_filtered_slope_mv_per_sample",
+        "ch2_filtered_peak_mv",
+        "ch2_slope_mv_per_sample",
+        "ch2_filtered_slope_mv_per_sample",
+        "ch3_filtered_peak_mv",
+        "ch3_slope_mv_per_sample",
+        "ch3_filtered_slope_mv_per_sample"
+      ],
+      "fresh_reference": [
+        43.888888888888886,
+        1.7714285714285714,
+        1.70515873015873,
+        34.111111111111114,
+        2.8392857142857144,
+        2.6702380952380955,
+        27.944444444444443,
+        2.275,
+        2.186904761904762,
+        30.833333333333332,
+        1.4785714285714286,
+        1.4345238095238093
+      ],
+      "oxidized_reference": [
+        81.33333333333333,
+        5.428571428571429,
+        5.290079365079365,
+        59.333333333333336,
+        3.875,
+        3.75,
+        52.0,
+        3.607142857142857,
+        3.525,
+        106.61111111111111,
+        4.435714285714286,
+        4.436904761904762
+      ],
+      "channel_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "within_channel_weights": [
+        0.9,
+        0.05,
+        0.05
+      ],
+      "feature_weights": [
+        0.225,
+        0.0125,
+        0.0125,
+        0.225,
+        0.0125,
+        0.0125,
+        0.225,
+        0.0125,
+        0.0125,
+        0.225,
+        0.0125,
+        0.0125
+      ]
+    }
+  },
+  "score_definition": "Weighted interpolation: fresh reference=0, oxidized reference=1; display is clipped to [0,1]. Not a probability.",
+  "validation": {
+    "method": "not available: one recording per class",
+    "held_out_recordings": 0,
+    "generalization_accuracy": null,
+    "scope": "Reference replay does not estimate performance on another pear or recording."
+  },
+  "protocol": "About one sample per second; first 8 samples set the baseline, samples 11-40 supply response features. Input CSVs have no timestamps.",
+  "limitations": [
+    "Only one fresh and one oxidized recording are available.",
+    "Humidity increased more in the oxidized recording and may contribute to the sensor differences.",
+    "The labels describe freshness/oxidation, not spoilage or food safety."
+  ],
+  "training_sources": [
+    {
+      "file": "新鲜梨_1/1.csv",
+      "label": "fresh",
+      "sha256": "4abbf05ddbf9ef5a6bfe8973441924a8e536c6c13b30163227b7e507ab7b6396"
+    },
+    {
+      "file": "氧化梨_1/1.csv",
+      "label": "oxidized",
+      "sha256": "8fa3cac00c30a60d05ee4dca51c691067600fbdbb0915612183cfe6c8a0678aa"
+    }
+  ],
+  "reference_replay": [
+    {
+      "file": "新鲜梨_1/1.csv",
+      "expected": "fresh",
+      "predicted": "fresh",
+      "score": 0.0
+    },
+    {
+      "file": "氧化梨_1/1.csv",
+      "expected": "oxidized",
+      "predicted": "oxidized",
+      "score": 1.0
+    }
+  ]
+}

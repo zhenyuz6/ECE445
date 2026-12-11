@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Electronic Nose Lab Notebook</title><style>body{font:12pt 'Times New Roman',serif;line-height:1.25;max-width:7.5in;margin:2rem auto;color:#111}h1{font-size:20pt}h2{font-size:15pt;margin-top:1.3em}h3{font-size:12pt}p{margin:.4em 0 .6em}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #d9d9d9;padding:5px;text-align:left;vertical-align:top}th{background:#eee}figure{margin:1rem 0}img{max-width:100%;height:auto}figcaption{font-size:10pt}hr{border:0;break-before:page}@media print{@page{size:Letter;margin:1in}body{margin:0;max-width:none}h2,h3{break-after:avoid}figure{break-inside:avoid}}</style></head><body><h1>Electronic Nose Lab Notebook</h1>
+<p>Zhenyu Zhang
+ECE 445, Team 29
+Recorded development period: October 24 to December 6, 2026
+Retrospective compilation: December 7, 2026</p>
+<h2>Scope and record basis</h2>
+<p>This notebook summarizes my work on bringing up the custom electronic-nose PCB, acquiring sensor data, building the Windows collection and detection tools, and evaluating fruit-response features. It consolidates repeated discussions into the major engineering steps rather than reproducing the conversation verbatim.</p>
+<p>Dates were reconstructed from the current project&#x27;s conversation timestamps and checked against saved logs, source data, and dated backups. All times are interpreted in America/Chicago. Earlier component-preparation work has no exact date. The spontaneous recovery of the reset issue is an approximate date clarified retrospectively on December 7.</p>
+<p>Evidence distinguishes board measurements, software builds, host simulations, PCB renderings, and historical-data replays. A replay screenshot demonstrates the software&#x27;s handling of a retained recording; it is not described as a new physical experiment.</p>
+<h2>Personal contribution</h2>
+<p>My primary role was STM32 software configuration and system integration. I also participated in sensor selection, component preparation and desoldering, soldering assistance, extra wiring, and multimeter checks. These activities connected the team&#x27;s PCB and signal-conditioning work to a readable and usable acquisition system.</p>
+<h2>Package contents</h2>
+<p>The package contains this editable notebook and its PDF, an English chronology, an evidence index, original machine logs, representative unchanged data files, and retained figures at full resolution. English source notes explain the earlier records and the later reset clarification. The conversation date index supports chronology without duplicating the full chat.</p>
+<hr>
+<h2>Chronological overview</h2>
+<table><thead><tr><th>2026 date</th><th>Main work</th><th>Entries</th></tr></thead><tbody><tr><td>Dates unrecorded</td><td>Sensor selection, component preparation, desoldering, soldering and voltage checks</td><td>P00</td></tr><tr><td>Oct 24</td><td>PCB/tutorial review and first-stage firmware build</td><td>E01-E02</td></tr><tr><td>Oct 29</td><td>Programming, ADC/SHT31 live readings and first heater</td><td>E03-E05</td></tr><tr><td>Nov 1</td><td>Heater extension, UART/driver checks, OLED, startup investigation and progress report</td><td>E06-E10</td></tr><tr><td>About Nov 2</td><td>Startup/reset symptom recovered spontaneously, as later clarified</td><td>E11</td></tr><tr><td>Nov 6</td><td>UART framing-error comparisons and D3 route inspection</td><td>E12-E13</td></tr><tr><td>Nov 8</td><td>UART recovery, collector, fourth-channel support and first fruit trials</td><td>E14-E16</td></tr><tr><td>Nov 9</td><td>Feature comparisons, first detector, fresh data, smoothing and model-file access fix</td><td>E17-E20</td></tr><tr><td>Nov 12</td><td>Code responsibilities and feature mathematics documented</td><td>E21</td></tr><tr><td>Nov 20</td><td>MQ-138 alignment, transient handling, multi-channel banana, apple, English UI and pear</td><td>E22-E26</td></tr><tr><td>Nov 25</td><td>Four separate charts and channel-response summaries</td><td>E27</td></tr><tr><td>Dec 2-3</td><td>Apple response review, clearer gas labels and method documentation</td><td>E28-E29</td></tr><tr><td>Dec 6</td><td>Matching interface and baseline-increment evidence figures</td><td>E30</td></tr></tbody></table>
+<p>Detailed entries follow. Evidence IDs refer to Evidence_Index.csv and to the files under Evidence/.</p>
+<hr>
+<h2>Development entries</h2>
+<h2>Dates unrecorded; contribution discussed 2026-11-01</h2>
+<h3>P00. Sensor selection and hardware preparation</h3>
+<p><strong>Problem or objective:</strong> The electronic nose needed gas sensors that could be assembled on the custom PCB and read by the STM32.</p>
+<p><strong>Work performed:</strong> I helped select the sensors, prepare components, and assist with soldering. I used a hot-air tool to remove bare sensor devices from purchased development modules. I also helped check supply and signal voltages with a multimeter, and prepared the extra programming and communication connections.</p>
+<p><strong>Observation and outcome:</strong> My main responsibility became software configuration and integration, supported by component preparation and hardware measurements. The exact dates of these earlier activities were not recorded in this conversation.</p>
+<p><strong>Evidence:</strong> Conversation review; contribution description discussed on 2026-11-01.</p>
+<p><strong>Date basis:</strong> User-reported background; no exact activity dates</p>
+<h2>2026-10-24</h2>
+<h3>E01. Map the tutorial to the actual PCB</h3>
+<p><strong>Problem or objective:</strong> The PCB had been designed and manufactured, but the STM32 project still needed a practical software bring-up plan.</p>
+<p><strong>Work performed:</strong> I reviewed the tutorial alongside the schematic, PCB, and existing project. I identified the STM32F072CBT6, SWD programming pins, USART1, I2C1, four ADC inputs, and four heater-control signals.</p>
+<p><strong>Observation and outcome:</strong> The original USB-C connector supplied board power; it did not provide MCU USB data communication. The initial plan therefore used ST-Link for programming and a separate UART connection for PC data.</p>
+<p><strong>Follow-up:</strong> Verify one subsystem at a time before combining sensor acquisition and displays.</p>
+<p><strong>Evidence:</strong> L01; conversation dated 2026-10-24.</p>
+<h3>E02. Create the first firmware configuration</h3>
+<p><strong>Problem or objective:</strong> A simple firmware image was needed to check that the custom board could be programmed and run.</p>
+<p><strong>Work performed:</strong> I configured SWD on PA13/PA14 and USART1 on PA9/PA10 at 115200 baud, 8 data bits, no parity, and one stop bit. The first-stage program used the internal 8 MHz clock, a periodic heartbeat, and initially inactive heater outputs.</p>
+<p><strong>Observation and outcome:</strong> STM32CubeIDE completed the first-stage build with 0 errors and 0 warnings. This was a build result; the first-stage note did not yet claim a successful board download.</p>
+<p><strong>Follow-up:</strong> Connect ST-Link and verify both download and continued execution.</p>
+<p><strong>Evidence:</strong> L01: build_stage1.log; first-stage configuration note reviewed in the project.</p>
+<h2>2026-10-29</h2>
+<h3>E03. Connect ST-Link and verify programming</h3>
+<p><strong>Problem or objective:</strong> The programming connector and board power arrangement needed to be checked, and the ST-Link update window initially did not offer an active upgrade button.</p>
+<p><strong>Work performed:</strong> I reviewed J2 signal assignments and distinguished target-voltage reference from a programmer power output. The programming connection used SWDIO, SWCLK, ground, and reset. I also checked the board&#x27;s normal USB-C-to-3.3 V power path and the BOOT0 setting.</p>
+<p><strong>Observation and outcome:</strong> A subsequent saved download log identified an STM32F07x device with 128 KB Flash, a target voltage around 3.32 V, and &#x27;Download verified successfully&#x27;. Programming success was then separated from application-running checks.</p>
+<p><strong>Follow-up:</strong> Resume the program after a debugger stop and inspect live variables.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-10-29; L02 corroborates the later board download and execution.</p>
+<h3>E04. Read four ADC channels and SHT31 without UART</h3>
+<p><strong>Problem or objective:</strong> The UART adapter was not yet available, but the project needed an immediate way to see actual sensor readings.</p>
+<p><strong>Work performed:</strong> I configured PA0-PA3 as ADC inputs and added SHT31 temperature/humidity acquisition over I2C. The application stored readings, validity flags, sample counters, and errors in sensor_data, which could be inspected through ST-Link Live Expressions.</p>
+<p><strong>Observation and outcome:</strong> The saved board-check note reports increasing sample counters, valid ADC and SHT31 states, and zero recorded errors. With only the first gas sensor installed, one snapshot was approximately RAW [125,0,0,0] and [100,0,0,0] mV, with temperature 25.55 C and humidity 39.83% RH.</p>
+<p><strong>Follow-up:</strong> Use the valid readings as the basis for heater and display tests.</p>
+<p><strong>Evidence:</strong> L02: English verification extract; L03: sensor-monitor build log.</p>
+<h3>E05. Enable the first MQ-3B heater</h3>
+<p><strong>Problem or objective:</strong> The first MQ-3B needed its heater enabled before evaluating its gas response.</p>
+<p><strong>Work performed:</strong> I checked the heater-control path and enabled PB0/HEAT_EN1 after initialization, while leaving the other heater outputs inactive at this stage. I rebuilt and downloaded the firmware, then checked the running state with Live Expressions.</p>
+<p><strong>Observation and outcome:</strong> The recorded heater mask was 1 and the firmware continued sampling without recorded ADC or I2C errors. During warm-up, the first channel was about RAW 1315 and 1056 mV. These readings documented operation during warm-up rather than a gas-concentration calibration.</p>
+<p><strong>Follow-up:</strong> Observe empty-chamber stabilization before comparing fruit measurements.</p>
+<p><strong>Evidence:</strong> L02: MQ-3B verification extract; L04: build_mq3b_heater.log.</p>
+<h2>2026-11-01</h2>
+<h3>E06. Extend heater control to the second and third sensors</h3>
+<p><strong>Problem or objective:</strong> The second and third sensors had been soldered onto the board and needed their heaters enabled.</p>
+<p><strong>Work performed:</strong> I extended the normal initialization sequence to activate PB0, PB1, and PB2, while PB10 remained inactive. Sensor sampling periods and the UART field order were retained.</p>
+<p><strong>Observation and outcome:</strong> The build completed with 0 errors and 0 warnings. The expected heater mask was 7. The saved validation note explicitly records that ST-Link was not detected for this particular check, so this entry records a completed firmware build rather than a new physical heater measurement.</p>
+<p><strong>Follow-up:</strong> Download the updated image when the programming connection is available.</p>
+<p><strong>Evidence:</strong> L02: heater-extension verification extract; L05: build_heaters_1_2_3.log.</p>
+<h3>E07. Check a silent UART connection</h3>
+<p><strong>Problem or objective:</strong> Tera Term showed no output even though the board had been programmed. I had added a USB-to-UART adapter and confirmed a successful TX/RX loopback test.</p>
+<p><strong>Work performed:</strong> I compared COM3 and STM32 settings, checked the CP210x device identity, and inspected USART and clock registers through ST-Link. I also created a receive-only terminal reader so actual bytes and error flags could be logged consistently.</p>
+<p><strong>Observation and outcome:</strong> The saved tests show COM3 opening successfully at 115200/8N1 with no flow control, but receiving zero valid data and reporting BREAK. The firmware image matched the board Flash, and the main loop and sensor counters were running. These results narrowed the problem beyond the terminal settings alone.</p>
+<p><strong>Follow-up:</strong> Inspect the physical TX path and compare connected/disconnected signal conditions.</p>
+<p><strong>Evidence:</strong> L06: English UART/driver audit; L07: initial receive test; L08: reader verification extract.</p>
+<h3>E08. Add an SSD1306 OLED to the sensor I2C bus</h3>
+<p><strong>Problem or objective:</strong> A local display would make sensor readings visible independently of the PC UART connection.</p>
+<p><strong>Work performed:</strong> Following the TA discussion, I developed support for a 128 x 64 SSD1306 OLED sharing PB6/SCL and PB7/SDA with the SHT31. The display showed four channel values, temperature, humidity, validity flags, and elapsed operation time.</p>
+<p><strong>Observation and outcome:</strong> The ARM build completed with 0 errors and 0 warnings. Host tests checked formatting, framebuffer bounds, I2C commands, missing-display behavior, and recovery. The initial firmware was prepared before the display was wired. We subsequently obtained a working screen after wiring and programming.</p>
+<p><strong>Follow-up:</strong> Check startup behavior when the board is powered independently.</p>
+<p><strong>Evidence:</strong> L09: SSD1306 validation; L10: OLED build log; F01: simulated framebuffer preview.</p>
+<h3>E09. Investigate an intermittent standalone startup</h3>
+<p><strong>Problem or objective:</strong> The screen worked with ST-Link attached but did not always light after a fresh USB-only startup. We measured about 1.45 V on NRST without ST-Link, compared with a stable high level when ST-Link was attached.</p>
+<p><strong>Work performed:</strong> I reviewed BOOT0, the reset button, the intended R29/C20 reset circuit, and the common 3.3 V network. We compared reset voltages with and without ST-Link and confirmed the OLED supply was 3.3 V.</p>
+<p><strong>Observation and outcome:</strong> The observations suggested an intermittent startup/reset condition. A particular component failure or environmental cause was not established on that day. The later recovery is recorded separately below.</p>
+<p><strong>Follow-up:</strong> Repeat an independent power cycle and record whether the symptom persists.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-01; L11: follow-up supplied on 2026-12-07.</p>
+<h3>E10. Document the individual software contribution</h3>
+<p><strong>Problem or objective:</strong> The individual progress report needed to explain the work in ordinary engineering language and distinguish completed work from planned analysis.</p>
+<p><strong>Work performed:</strong> I organized sensor selection and preparation, soldering assistance, voltage checks, STM32 configuration, heater control, ADC/SHT31 acquisition, and the OLED improvement into the report. A revised PCB&#x27;s USB data capability and additional OLED connection were mentioned as a future integration update.</p>
+<p><strong>Observation and outcome:</strong> The saved report was 11 pages with 10 references. Its calculations and simulation section identified further analysis as planned. The notebook does not turn that plan into a completed simulation result.</p>
+<p><strong>Follow-up:</strong> Continue collecting measured system and fruit-response results.</p>
+<p><strong>Evidence:</strong> R01: existing Individual Progress Report; L12: report validation extract.</p>
+<h2>Approximately 2026-11-02</h2>
+<h3>E11. Standalone startup recovered without a dedicated repair</h3>
+<p><strong>Problem or objective:</strong> The preceding day&#x27;s reset/startup symptom needed a follow-up outcome.</p>
+<p><strong>Work performed:</strong> In my retrospective update on 2026-12-07, I clarified that the reset voltage and normal operation recovered spontaneously after about one day. No dedicated hardware repair was performed for this issue.</p>
+<p><strong>Observation and outcome:</strong> The symptom is recorded as recovered, rather than as an ongoing unresolved fault. Temperature or static effects were suggested as possible explanations, but neither was experimentally confirmed. The calendar date is approximate because it is inferred from my &#x27;next day&#x27; recollection.</p>
+<p><strong>Evidence:</strong> L11: dated follow-up note.</p>
+<p><strong>Date basis:</strong> User&#x27;s 2026-12-07 retrospective clarification; approximate activity date</p>
+<h2>2026-11-06</h2>
+<h3>E12. Separate UART framing errors from usable measurements</h3>
+<p><strong>Problem or objective:</strong> With the adapter ground disconnected, bytes appeared as unreadable characters. With ground connected, reception stopped, while the OLED time counter continued increasing.</p>
+<p><strong>Work performed:</strong> I captured the incoming bytes, checked for valid protocol rows, and compared the signal connected to the adapter RX input with that input disconnected. I also reviewed the firmware UART initialization and the board TX voltage measurements.</p>
+<p><strong>Observation and outcome:</strong> A capture contained 70,352 bytes but zero valid sensor rows. With the PCB TX connected and common ground present, another test returned zero bytes and BREAK; disconnecting RX removed BREAK. This supported investigating the board-side TX signal path instead of treating the garbled bytes as sensor readings.</p>
+<p><strong>Follow-up:</strong> Trace PA9 to J3 and inspect the protection branch.</p>
+<p><strong>Evidence:</strong> L13: decode analysis extract; L14: two-wire test; L15: RX-disconnected test.</p>
+<h3>E13. Locate D3 on the UART TX route</h3>
+<p><strong>Problem or objective:</strong> J3-2 remained around 0.81 V even after the external adapter and logic-analyzer signal connections were removed.</p>
+<p><strong>Work performed:</strong> I checked the PCB export and copper connectivity from MCU PA9 to J3-2, identified D3 as a parallel TX-protection branch, and prepared location and possible test-point diagrams. We also performed unpowered resistance checks.</p>
+<p><strong>Observation and outcome:</strong> The PCB review located the branch to inspect and showed that a direct MCU-to-J3 route was intended. It did not, by itself, prove that the physical diode or soldering was defective. The useful confirmation came from the later before/after reception test.</p>
+<p><strong>Follow-up:</strong> Compare actual UART reception after the board-side change.</p>
+<p><strong>Evidence:</strong> F02: D3 location rendering; F03: copper-connection rendering; L16: geometry extract.</p>
+<h2>2026-11-08</h2>
+<h3>E14. Confirm UART reception after D3 removal</h3>
+<p><strong>Problem or objective:</strong> After we removed D3, the apparent serial output needed to be checked and decoded.</p>
+<p><strong>Work performed:</strong> I read COM3 at the existing serial settings and checked the received fields and validity flags.</p>
+<p><strong>Observation and outcome:</strong> The saved receive log contains 777 bytes and 12 valid sensor rows in about 12 seconds. Its final row was approximately CH0 1001 mV, CH1 746 mV, CH2 1665 mV, CH3 2 mV, temperature 24.81 C, and humidity 25.50% RH. The before/after comparison supports the D3 branch being associated with the previous TX problem.</p>
+<p><strong>Follow-up:</strong> Use the restored data link to save fruit experiments locally.</p>
+<p><strong>Evidence:</strong> L17: original post-removal UART log; D01: matching raw UART bytes.</p>
+<h3>E15. Build a separate UART data collector</h3>
+<p><strong>Problem or objective:</strong> Fruit experiments needed repeatable local files and a simple way to start, pause, and finish saving.</p>
+<p><strong>Work performed:</strong> I developed a Windows collector with a live table, recording controls, and a history view. The shared parser extracted four channel voltages plus temperature and humidity, and supported converting earlier LOG and BIN captures to CSV.</p>
+<p><strong>Observation and outcome:</strong> Actual COM3 checks validated recording, pausing, and resuming. The earlier post-removal LOG and BIN converted to matching 12-row datasets. The six CSV columns provided a consistent input format for the later analysis scripts.</p>
+<p><strong>Follow-up:</strong> Assign each fruit an ID and collect baseline and response data consistently.</p>
+<p><strong>Evidence:</strong> L18: English collector summary; F04: later English-UI test screenshot; D01: source UART bytes.</p>
+<h3>E16. Extend sensor operation and plan fruit measurements</h3>
+<p><strong>Problem or objective:</strong> The fourth sensor channel was being assembled, while the team needed a practical baseline-and-detection workflow.</p>
+<p><strong>Work performed:</strong> I extended firmware support for the fourth heater output and discussed empty-chamber baseline measurement, recording during fruit insertion, response features, and repeat measurements. Mean change, peak increment, and fitted slope were considered as candidate features.</p>
+<p><strong>Observation and outcome:</strong> The work established the acquisition-to-classification plan. The first rotten-banana dataset contained one baseline and five recordings of the same fruit. It showed repeatable responses, but it did not yet provide the fresh-fruit comparison needed for a useful classification test.</p>
+<p><strong>Follow-up:</strong> Collect both fresh and deteriorated fruit using a consistent recording procedure.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-08; D02: representative legacy banana baseline and response files.</p>
+<h2>2026-11-09</h2>
+<h3>E17. Compare candidate banana-response features</h3>
+<p><strong>Problem or objective:</strong> The early data included different record lengths and different delays between fruit insertion and recording.</p>
+<p><strong>Work performed:</strong> I compared baseline-subtracted response means, peak-like values, and fitted slopes across 14 recordings from four banana groups. I then evaluated 15 new continuous rotten-banana recordings that included the initial empty-chamber segment.</p>
+<p><strong>Observation and outcome:</strong> A first baseline-adjusted screening prototype was produced, followed by a 29-record prototype with automatic response-onset detection. Its historical grouped comparison reported 24/29 correct binary outcomes. The new continuous recordings had identifiable onsets around records 10-13.</p>
+<p><strong>Follow-up:</strong> Add continuous fresh-banana recordings and preserve fruit identity across repeat measurements.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-09; D02 and D03: legacy and continuous examples; M01: English model-development summary.</p>
+<h3>E18. Create the recording-and-detection application</h3>
+<p><strong>Problem or objective:</strong> The team needed a separate program that could keep showing UART data while collecting a complete detection run and returning a result.</p>
+<p><strong>Work performed:</strong> I built a WinForms detector with serial connection controls, Start and Finish and Classify actions, live curves, automatic CSV saving, and a result area. I subsequently added CH3 to the visible readings and curve, and changed the bottom log to a newest-first table of all four channels and temperature/humidity.</p>
+<p><strong>Observation and outcome:</strong> Historical replay verified recording, saving, and classification. The initial detector check used replay because the existing collector occupied COM3. This preserved a clear distinction between software replay verification and a new live-port measurement.</p>
+<p><strong>Follow-up:</strong> Keep the collector and detector from opening COM3 simultaneously.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-09; F05: later detector replay screenshot; L18: software workflow summary.</p>
+<h3>E19. Expand the banana model and distinguish result states</h3>
+<p><strong>Problem or objective:</strong> New continuous fresh-banana data became available, and the application needed to distinguish intermediate results from incomplete or failed recordings.</p>
+<p><strong>Work performed:</strong> I incorporated 15 fresh recordings, bringing the working training collection to 44 curves. I compared feature versions using whole-banana grouping and added Fresh, Normal, and Suspected Spoilage display bands. Data or processing failures remained a separate Unable to Classify state.</p>
+<p><strong>Observation and outcome:</strong> The historical peak-focused version reported 40/44 correct outcomes in its binary grouped comparison. Normal represented an intermediate score band, rather than a separately trained third biological class.</p>
+<p><strong>Follow-up:</strong> Continue checking borderline records using the saved curve, not only the displayed label.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-09; M01: model-development summary; D03: continuous-recording examples.</p>
+<h3>E20. Add smoothing and slope features; repair model-file access</h3>
+<p><strong>Problem or objective:</strong> The model needed a cleaner curve representation, and one detection run showed Permission denied when loading model.json.</p>
+<p><strong>Work performed:</strong> I added a seven-point Hampel check for isolated outliers, a five-point weighted moving average, and least-squares slopes from the original and filtered curves. The feature combination emphasized the peak. Separately, I repaired inherited file access and changed model publication to use a temporary file in the destination directory before replacement.</p>
+<p><strong>Observation and outcome:</strong> The saved 71-point run that previously failed could be replayed successfully and returned Normal. The access failure was a file-loading problem, distinct from the measured sensor response. The shared filtering and feature pipeline became reusable in subsequent models.</p>
+<p><strong>Follow-up:</strong> Preserve the measurement CSV even when a model-loading error occurs.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-09; D04: the saved run; M01: algorithm summary.</p>
+<h2>2026-11-12</h2>
+<h3>E21. Explain and document the software pipeline</h3>
+<p><strong>Problem or objective:</strong> The system now had firmware, two Windows programs, and Python analysis, so the role of each part needed to be clear.</p>
+<p><strong>Work performed:</strong> I documented the firmware-to-sensor_data path, UART parsing, CSV writing, feature extraction, and model inference. I also worked through baseline subtraction, robust onset detection, smoothing, peak increment, and the difference between raw and filtered fitted slopes.</p>
+<p><strong>Observation and outcome:</strong> The code responsibilities were separated clearly: C on the MCU, C++ for serial reading, C# for both Windows interfaces, and Python for feature calculation and classification.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-12; Appendix A: current code map.</p>
+<h2>2026-11-20</h2>
+<h3>E22. Align MQ-138 readings and recheck programming access</h3>
+<p><strong>Problem or objective:</strong> MQ-138 was now installed on the fourth channel, and the display and PC files needed consistent ADC-based voltage readings. A separate CubeIDE launch also timed out.</p>
+<p><strong>Work performed:</strong> I revised the fourth-channel reporting path to use the measured ADC voltage and checked the common OLED/UART output. On the PC side, the parser could derive CH3 voltage from the packet&#x27;s raw ADC and VDDA. I also distinguished the local GDB server connection from the COM3 UART connection.</p>
+<p><strong>Observation and outcome:</strong> The firmware changes compiled and passed the recorded voltage/display tests. A PC readback check showed a stable derived CH3 near 1519-1521 mV. The debug error was narrowed to target communication, rather than a Tera Term serial-port setting; a later successful new flash was not established by that error log alone.</p>
+<p><strong>Follow-up:</strong> Use the working acquisition path while checking SWD connections independently.</p>
+<p><strong>Evidence:</strong> Conversation dated 2026-11-20; L18: aligned acquisition description; Appendix A: parser and firmware files.</p>
+<h3>E23. Improve banana features for chamber changes and startup transients</h3>
+<p><strong>Problem or objective:</strong> Mounting the PCB on the chamber lid changed the sensor-to-fruit arrangement. Some measurements also showed an initial high response lasting several samples before settling.</p>
+<p><strong>Work performed:</strong> I reviewed baseline-relative rather than absolute voltage features, expanded scoring to CH0-CH2, and added a 13-point median stage plus an initial response interval excluded from feature extraction. Original and smoothed slopes were calculated over the same later segment.</p>
+<p><strong>Observation and outcome:</strong> The final recorded three-channel version used 44 curves and whole-group validation, reporting 38/44 correct binary outcomes. A retained transient example replayed as Fresh. The comparison and later figure show why the raw first spike and the peak used by the analysis are different quantities.</p>
+<p><strong>Follow-up:</strong> Keep the chamber arrangement and empty-chamber recording procedure consistent.</p>
+<p><strong>Evidence:</strong> M01: current banana model summary; D05: retained transient example; F08 and F09: later replay figures.</p>
+<h3>E24. Train the original apple model and add fruit selection</h3>
+<p><strong>Problem or objective:</strong> Apple data needed its own interpretation instead of reusing banana scores.</p>
+<p><strong>Work performed:</strong> I processed ten fresh-apple and ten oxidized-apple recordings, extracted peak and two slope features from each of the four channels, and trained the original weighted logistic-regression model. I added a Banana/Apple selector so the detector could call the matching analysis.</p>
+<p><strong>Observation and outcome:</strong> Five blocked recording folds reported 17/20 correct outcomes for the original apple exercise. Each class consisted of repeated recordings of one apple. This describes the recording-level experiment, not testing across twenty different apples.</p>
+<p><strong>Follow-up:</strong> Keep later apple response-screening revisions separate from this original training result.</p>
+<p><strong>Evidence:</strong> M01: original apple summary; D06: representative original apple records; F06: apple replay interface.</p>
+<h3>E25. Translate both Windows applications into English</h3>
+<p><strong>Problem or objective:</strong> The collection and detection programs needed consistent English controls and result text for demonstration and documentation.</p>
+<p><strong>Work performed:</strong> I translated buttons, prompts, table headings, charts, history views, errors, and result labels in both programs. I rebuilt the applications and checked normal and minimum window sizes.</p>
+<p><strong>Observation and outcome:</strong> The collector and detector had English interfaces while retaining the same acquisition and saving workflow. The stored UI review images are software test captures rather than photographs of a new physical measurement.</p>
+<p><strong>Evidence:</strong> F04: collector UI test; F05 and F06: detector replay captures.</p>
+<h3>E26. Add a trial pear reference rule</h3>
+<p><strong>Problem or objective:</strong> A fresh-pear recording and an oxidized-pear recording were available, but there were not enough independent records for another fitted classifier.</p>
+<p><strong>Work performed:</strong> I calculated four-channel peak increments and raw/filtered slopes and constructed a weighted interpolation between the two recorded references. I added Pear to the selector and checked recording, saving, and result display.</p>
+<p><strong>Observation and outcome:</strong> The reference recordings contained 77 and 75 data points. The rule gave a low score at the fresh reference and a high score at the oxidized reference by construction. It was documented as a two-reference trial, without a held-out accuracy claim.</p>
+<p><strong>Follow-up:</strong> Collect additional pears before treating the reference rule as a trained population model.</p>
+<p><strong>Evidence:</strong> M01: pear reference summary; D07: original pear examples; F07: later pear replay capture.</p>
+<h2>2026-11-25</h2>
+<h3>E27. Split the plot into four channel views and compare responses</h3>
+<p><strong>Problem or objective:</strong> Four curves on one voltage axis made smaller channel changes hard to see, and the extra CH0 smoothed trace made the interface less clear.</p>
+<p><strong>Work performed:</strong> I replaced the combined plot with a 2 x 2 layout containing one chart per channel and removed the extra smoothed trace from the operating interface. I also summarized baseline-relative peak increments from the retained training records.</p>
+<p><strong>Observation and outcome:</strong> The plots kept a common time axis with independent voltage scales. Reported median increments for fresh/rotten banana were approximately CH0 96/221 mV, CH1 82/136 mV, and CH2 64/109 mV. Original apple groups were about 18/42, 17/33, 14/28, and 11/21 mV for CH0-CH3.</p>
+<p><strong>Follow-up:</strong> Read each channel&#x27;s voltage scale when comparing the four plots.</p>
+<p><strong>Evidence:</strong> F06 and F07: four-chart replay captures; M02: dated channel-response summary.</p>
+<h2>2026-12-02</h2>
+<h3>E28. Review an apple false-positive and improve the response window</h3>
+<p><strong>Problem or objective:</strong> An apple we identified as fresh was reported as Suspected Oxidation by the earlier apple analysis.</p>
+<p><strong>Work performed:</strong> I replayed the saved recording, traced its feature values, and compared the early transient with the later response. I extended the transient-handling approach to apple analysis and reviewed later repeat recordings of the same apple.</p>
+<p><strong>Observation and outcome:</strong> The old result was reproducible: the Alcohol channel had an early response much larger than its original reference pattern. The review motivated using a more stable response segment and repeated-point confirmation. Later apple-specific response screening was treated separately from the original four-channel training exercise.</p>
+<p><strong>Follow-up:</strong> Keep the saved recording available so feature calculations can be checked after a result.</p>
+<p><strong>Evidence:</strong> D08: saved apple review record; conversation dated 2026-12-02; M01: distinction between model versions.</p>
+<h2>2026-12-02 to 2026-12-03</h2>
+<h3>E29. Use clearer gas-response labels and document the final data path</h3>
+<p><strong>Problem or objective:</strong> The channel names and the difference between data collection, filtering, training, and inference needed to be understandable during demonstration.</p>
+<p><strong>Work performed:</strong> I updated the interface labels to Alcohol, Organic volatile gas, Sulfides, and Acetone. I documented the CSV parser/writer, baseline-relative peaks, least-squares slopes, and the logistic-regression fitting process.</p>
+<p><strong>Observation and outcome:</strong> The interface retained mV units. Banana used the trained multi-channel score, the original apple exercise used four-channel logistic regression, later apple screening used a stable-response decision path, and pear used reference interpolation. The labels identify sensor-response channels rather than measured gas concentrations.</p>
+<p><strong>Evidence:</strong> F08: current-label replay image; M01: English method summary; Appendix A: code map.</p>
+<h2>2026-12-06</h2>
+<h3>E30. Prepare a full replay view and a baseline-increment figure</h3>
+<p><strong>Problem or objective:</strong> The documentation needed a clear example showing which early interval was skipped and which response supplied the peak feature.</p>
+<p><strong>Work performed:</strong> I used a retained banana recording from 2026-11-20 to produce a full interface replay and a separate increase-above-baseline plot. Both figures used the same data and analysis boundaries.</p>
+<p><strong>Observation and outcome:</strong> The baseline was 984.5 mV. The raw peak increment was 68.5 mV, while the filtered peak used by the analysis was 40.5 mV. Dashed lines marked records 13 and 23, the excluded interval comprised records 13-22, and features used records 23-52. The replay result was Fresh.</p>
+<p><strong>Evidence:</strong> D05: original recording; F08: full replay; F09: baseline-increment figure; M03: figure provenance.</p>
+<h2>Appendix A. Software and data path</h2>
+<table><thead><tr><th>Part</th><th>Language</th><th>Principal files and purpose</th></tr></thead><tbody><tr><td>Firmware</td><td>C</td><td>ElectronicNose_BringUp/Core/Src/main.c and sensor_monitor.c: initialization, sampling and periodic tasks.</td></tr><tr><td>Voltage conversion</td><td>C</td><td>sensor_math.c: ADC counts and VDDA-based mV conversion.</td></tr><tr><td>OLED</td><td>C</td><td>oled_view.c and oled_display.c: text/pixels, framebuffer and I2C transfer.</td></tr><tr><td>Serial reader</td><td>C++</td><td>tools/uart_reader/uart_reader.cpp: open the COM port and receive UART bytes.</td></tr><tr><td>Collector</td><td>C#</td><td>tools/uart_collector/CollectorForm.cs: interface; CaptureData.cs: decode and CSV writing.</td></tr><tr><td>Detector</td><td>C#</td><td>tools/banana_detector/DetectorForm.cs: interface; Detection.cs: save recording and call inference.</td></tr><tr><td>Analysis</td><td>Python</td><td>tools/banana_classifier/banana_classifier.py: preprocessing, features and inference; train.py, train_apple.py and train_pear.py: model/reference generation.</td></tr></tbody></table>
+<p>The collection CSV uses ch0_mv, ch1_mv, ch2_mv, ch3_mv, temperature_c, and humidity_rh_pct. Detector recordings additionally keep elapsed_s and mcu_ms. The PC application first saves the recording, then loads the matching fruit analysis and displays its result.</p>
+<hr>
+<h2>Appendix B. Calculations used in the project</h2>
+<p>ADC input voltage is estimated from the 12-bit raw reading and the estimated analog reference supply:</p>
+<p>V_ADC(mV) approximately equals RAW x VDDA(mV) / 4095.</p>
+<p>For a response curve, B is the median empty-chamber baseline and delta_i = V_i - B. A filtered peak is the maximum filtered delta within the selected analysis window. Slopes are fitted by least squares over the selected early points of that same window, with units of mV per recorded sample.</p>
+<p>The triangular five-point smoother uses weights 1, 2, 3, 2, 1, divided by their sum. Hampel processing uses a local median and median absolute deviation to identify isolated outliers. Later transient-handling versions also use a moving median and omit an initial response interval.</p>
+<p>For the trained logistic models, standardized features are combined into a weighted response M and mapped to a score p = 1 / (1 + exp(-(b + aM))). Training adjusts the mapping using full batches of complete recording-level examples and a regularized Newton/IRLS-type update. The preset feature contribution pattern is distinct from the fitted mapping parameters.</p>
+<table><thead><tr><th>Analysis</th><th>Data and feature basis</th><th>Recorded evaluation</th></tr></thead><tbody><tr><td>Banana</td><td>44 curves; CH0-CH2; filtered peak plus raw/filtered slopes</td><td>Final grouped binary comparison: 38/44 recordings. Displayed Normal is an intermediate band.</td></tr><tr><td>Original apple</td><td>20 curves, ten per class; four channels; repeated recordings of two apples</td><td>Original five-fold blocked recording comparison: 17/20.</td></tr><tr><td>Later apple</td><td>Separate stable-response screening path</td><td>Kept distinct from the original model&#x27;s training result.</td></tr><tr><td>Pear</td><td>One fresh and one oxidized reference; four-channel feature interpolation</td><td>Reference replay; no independent held-out result.</td></tr></tbody></table>
+<p>Temperature and humidity were saved as contextual measurements. The gas-channel labels in the interface identify sensor-response categories; the reported values remain voltages rather than calibrated gas concentrations.</p>
+<hr>
+<h2>Appendix C. Selected evidence figures</h2>
+<p>Full-resolution images are included under Evidence/Images. Small text inside an interface overview is best read in the original PNG. Figure dates identify when the retained image was produced, which can differ from the date of the underlying recording.</p>
+<figure><img src="Evidence/Images/OLED_Framebuffer_Preview.png"><figcaption>Figure 1. OLED framebuffer preview produced during the November 1 host tests. The values are simulated layout examples, not measurements from a photographed screen.</figcaption></figure>
+<figure><img src="Evidence/Images/UART_D3_Location.png"><figcaption>Figure 2. D3 location identified from the PCB export during the November 6 UART investigation. The successful November 8 receive log provides the later before/after functional evidence.</figcaption></figure>
+<hr>
+<figure><img src="Evidence/Images/Collector_English_UI_Test.png"><figcaption>Figure 3. English collector interface test retained on November 20. This is a software test-packet capture; the original November 8 UART log separately documents physical reception.</figcaption></figure>
+<hr>
+<figure><img src="Evidence/Images/Pear_Four_Chart_Replay.png"><figcaption>Figure 4. Four independent channel plots replaying the saved fresh-pear reference during the November 25 interface review. Independent vertical axes make each channel&#x27;s change visible.</figcaption></figure>
+<hr>
+<figure><img src="Evidence/Images/Full_Interface_Transient_Replay.png"><figcaption>Figure 5. Full historical replay prepared December 6 from a November 20 banana record. The shaded interval between the dashed boundaries is omitted from feature extraction, while raw readings remain visible.</figcaption></figure>
+<hr>
+<figure><img src="Evidence/Images/Increase_Above_Baseline.png"><figcaption>Figure 6. Increase above baseline for the same banana record. Baseline 984.5 mV; raw peak increment 68.5 mV; filtered analysis peak 40.5 mV. Boundaries are records 13 and 23, and the analysis window is records 23-52.</figcaption></figure>
+<h2>Record closure</h2>
+<p>This retrospective compilation was completed on December 7, 2026. It incorporates my clarification that the reset/startup condition recovered after about one day. No new hardware measurements or model-training runs were performed in preparing this notebook.</p></body></html>

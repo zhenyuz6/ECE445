@@ -1,0 +1,60 @@
+{
+  "description": "English development summary; not a deployable model file.",
+  "banana": {
+    "curves": 44,
+    "channels": [
+      "CH0",
+      "CH1",
+      "CH2"
+    ],
+    "method": "Standardized peak and two slope features, preset weighted combination, L2 logistic regression.",
+    "validation": "Five whole-banana groups held out in turn; final recorded binary comparison 38/44.",
+    "model_sha256": "1527192d21be83c4397303a907982857c12fa99e1e8cc81e33c0155138e1d5fb"
+  },
+  "original_apple": {
+    "curves": 20,
+    "class_recordings": [
+      10,
+      10
+    ],
+    "physical_apples_reported": 2,
+    "channels": [
+      "CH0",
+      "CH1",
+      "CH2",
+      "CH3"
+    ],
+    "method": "Four-channel weighted logistic regression.",
+    "validation": {
+      "method": "five-fold blocked validation of repeated recordings",
+      "correct": 17,
+      "total": 20
+    },
+    "model_sha256": "828b580a98c2c3fa3af3f955dae3ee8647af281c5cc520625fa1dcc10e01524e"
+  },
+  "later_apple": {
+    "method": "Separate stable-response screening path; original training results belong to the original model only."
+  },
+  "pear": {
+    "curves": 2,
+    "method": "Two-reference weighted feature interpolation.",
+    "independent_validation": "Not reported."
+  },
+  "feature_processing": [
+    "Baseline median and baseline subtraction",
+    "MAD-based response-onset detection where configured",
+    "Hampel outlier replacement",
+    "Median stage for later transient-handling versions",
+    "Triangular weighted smoothing",
+    "Least-squares original and filtered slopes",
+    "Maximum filtered increment in the analysis window"
+  ],
+  "logistic_solver": {
+    "implementation": "Python and NumPy",
+    "optimizer": "Newton/IRLS-type update",
+    "batch": "All complete recording-level samples",
+    "maximum_updates": 50,
+    "convergence_step_norm": 1e-09,
+    "l2": 0.25
+  }
+}

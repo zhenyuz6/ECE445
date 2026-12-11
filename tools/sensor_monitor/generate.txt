@@ -1,0 +1,5 @@
+config load D:/STM32CubeIDE_1.19.0/final/ElectronicNose_BringUp/ElectronicNose_BringUp.ioc
+project setCustomFWPath C:/Users/zheny/STM32Cube/Repository/STM32Cube_FW_F0_V1.11.6
+config saveext D:/STM32CubeIDE_1.19.0/final/tools/sensor_monitor/validated3.ioc
+generate code D:/STM32CubeIDE_1.19.0/final/tools/sensor_monitor/generated
+exit

@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "fruit": "apple",
+  "channel_count": 4,
+  "algorithm": "acetone_normal_envelope",
+  "status": "operator_configured_acetone_screening",
+  "default_variant": "apple_acetone_reference",
+  "positive_label": "suspected_oxidized",
+  "negative_label": "fresh",
+  "grade_thresholds": {
+    "fresh_below": 0.5,
+    "suspect_at_or_above": 0.5
+  },
+  "grade_labels": {
+    "fresh": "fresh",
+    "normal": "uncertain",
+    "suspect_rotten": "oxidized"
+  },
+  "preprocessing": {
+    "baseline_points": 8,
+    "search_points": 30,
+    "minimum_rise_mv": 10,
+    "mad_multiplier": 5,
+    "consecutive_points": 3,
+    "response_points": 30,
+    "slope_points": 15,
+    "filter": {
+      "hampel_radius": 3,
+      "hampel_sigma": 3,
+      "minimum_spike_mv": 12,
+      "smooth_radius": 2,
+      "median_radius": 6
+    },
+    "settle_points": 10,
+    "exposure_start_index": 10,
+    "response_mode": "remaining_recording",
+    "sustained_points": 5
+  },
+  "variants": {
+    "apple_acetone_reference": {
+      "signal": "ch3_sustained_peak_mv",
+      "threshold_mv": 80.0,
+      "threshold_source": "operator_specified",
+      "normal_reference_threshold_mv": 70.0,
+      "score_width_mv": 40.0,
+      "normal_upper_mv": 48.27777777777778,
+      "margin_mv": 18.5325,
+      "baseline_noise_sigma_mv": 3.7064999999999997,
+      "calibration_profile": {
+        "method": "acetone_normal_envelope",
+        "reference_group": "normal_session_20261202",
+        "minimum_margin_mv": 10.0,
+        "relative_margin": 0.25,
+        "baseline_noise_multiplier": 5.0,
+        "threshold_step_mv": 5.0,
+        "sustained_points": 5,
+        "threshold_override_mv": 80.0
+      }
+    }
+  },
+  "score_definition": "Sigmoid of the sustained Acetone increment relative to the normal envelope threshold. This is a screening index, not a calibrated probability.",
+  "label_scope": "Operator-defined normal versus suspected oxidation screening. A high Acetone response alone does not establish natural apple oxidation.",
+  "protocol": "First 8 points set each baseline. Nominal insertion is point 11; skip 10 transient points and analyze all remaining points, with at least 30 response points. Acetone must exceed the increment threshold for 5 consecutive filtered points.",
+  "validation": {
+    "method": "normal reference calibration only; no held-out validation",
+    "normal_reference_recordings": 3,
+    "independent_reference_fruit_count": 1,
+    "positive_reference_recordings": 0,
+    "held_out_recordings": 0,
+    "generalization_accuracy": null,
+    "scope": "All 3 normal reference recordings come from the same apple. They do not provide independent validation; later stimulus recordings are replay checks rather than proof of natural oxidation."
+  },
+  "training_sources": [
+    {
+      "file": "正常苹果_20261202/1.csv",
+      "sha256": "6f64d9fe8f19be06a308ed9a5fc55a7be20cf99871bbb28c22b229ed47b841d0",
+      "label": "fresh",
+      "group": "normal_session_20261202",
+      "label_basis": "user_assigned",
+      "annotation": {
+        "directory": "正常苹果_20261202",
+        "group": "normal_session_20261202",
+        "label": "fresh",
+        "display_label": "正常／未氧化",
+        "label_basis": "user_assigned",
+        "specimen_identity": "user_reported_same_apple",
+        "notes": "User explicitly assigned these three recordings of the same apple to the fresh/normal class. Labels describe the operator-defined reference condition. Response voltages are not chemical concentrations."
+      },
+      "source": "output/apple_detection/apple_20261202_144149_9c89dc1e.csv"
+    },
+    {
+      "file": "正常苹果_20261202/2.csv",
+      "sha256": "437c3b2f6d8c382514847b8f12be7d6a97fe1af5b59b1ca10537a374877906b1",
+      "label": "fresh",
+      "group": "normal_session_20261202",
+      "label_basis": "user_assigned",
+      "annotation": {
+        "directory": "正常苹果_20261202",
+        "group": "normal_session_20261202",
+        "label": "fresh",
+        "display_label": "正常／未氧化",
+        "label_basis": "user_assigned",
+        "specimen_identity": "user_reported_same_apple",
+        "notes": "User explicitly assigned these three recordings of the same apple to the fresh/normal class. Labels describe the operator-defined reference condition. Response voltages are not chemical concentrations."
+      },
+      "source": "output/apple_detection/apple_20261202_151116_45769a6d.csv"
+    },
+    {
+      "file": "正常苹果_20261202/3.csv",
+      "sha256": "793848bdfd369cc9c9fca9db310b28f27d83fdce7990331289b14c169f90de44",
+      "label": "fresh",
+      "group": "normal_session_20261202",
+      "label_basis": "user_assigned",
+      "annotation": {
+        "directory": "正常苹果_20261202",
+        "group": "normal_session_20261202",
+        "label": "fresh",
+        "display_label": "正常／未氧化",
+        "label_basis": "user_assigned",
+        "specimen_identity": "user_reported_same_apple",
+        "notes": "User explicitly assigned these three recordings of the same apple to the fresh/normal class. Labels describe the operator-defined reference condition. Response voltages are not chemical concentrations."
+      },
+      "source": "output/apple_detection/apple_20261202_152312_c291a06c.csv"
+    }
+  ],
+  "training_replay": [
+    {
+      "file": "正常苹果_20261202/1.csv",
+      "expected": "fresh",
+      "predicted": "fresh",
+      "score": 0.3115,
+      "sustained_acetone_mv": 48.278
+    },
+    {
+      "file": "正常苹果_20261202/2.csv",
+      "expected": "fresh",
+      "predicted": "fresh",
+      "score": 0.1434,
+      "sustained_acetone_mv": 8.5
+    },
+    {
+      "file": "正常苹果_20261202/3.csv",
+      "expected": "fresh",
+      "predicted": "fresh",
+      "score": 0.2839,
+      "sustained_acetone_mv": 43.0
+    }
+  ],
+  "legacy_comparison": {
+    "scope": "Old labelled records are preserved for comparison, not used to set the new normal envelope or claim accuracy.",
+    "predictions": [
+      {
+        "file": "新鲜苹果_1/1.csv",
+        "sha256": "0fc4dbacac9cea28fa2242a9f0424f77ed2b5840b9080a01e4c0da16e002789a",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1446
+      },
+      {
+        "file": "新鲜苹果_1/2.csv",
+        "sha256": "60da5c4c6b35f6a712d219f4369b5f64c0de89931e3ea671de5ee57fa9c1968f",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1795
+      },
+      {
+        "file": "新鲜苹果_1/3.csv",
+        "sha256": "f2f0575a7fb24f674796966cf4820e6c442ded27cf084af2fb516bfd198ef492",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.31
+      },
+      {
+        "file": "新鲜苹果_1/4.csv",
+        "sha256": "6fe8db18793d43f0d8015cfd8eec91e3034c44976c5dcebeac8ec6a1be8a63b9",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1715
+      },
+      {
+        "file": "新鲜苹果_1/5.csv",
+        "sha256": "c821cc76dfc6b47a6f3da5dd58adffe5d693d5586993eadaabdd510cac48075f",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1697
+      },
+      {
+        "file": "新鲜苹果_1/6.csv",
+        "sha256": "0f7d8b07259c335259075f88562e16508518c0b78966aad7c90c213b6f8cf74d",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1715
+      },
+      {
+        "file": "新鲜苹果_1/7.csv",
+        "sha256": "797f7824b2165fc48511099b75494822b8df884d2b035e61ce64fff5fe641e4e",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.2052
+      },
+      {
+        "file": "新鲜苹果_1/8.csv",
+        "sha256": "7b73682bb154233965cf0dcee4c50009450a4fabcc7adc26446cfc395cab54e0",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1939
+      },
+      {
+        "file": "新鲜苹果_1/9.csv",
+        "sha256": "dd4b8e09be216bb798d683df7d4e92a36f699f3d746178311d2feda37fcb7e14",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1602
+      },
+      {
+        "file": "新鲜苹果_1/10.csv",
+        "sha256": "da157b67232be8ebf724c4bee3edddbd3505f049875851c939f75ca820e873ae",
+        "legacy_label": "fresh",
+        "predicted": "fresh",
+        "score": 0.1369
+      },
+      {
+        "file": "氧化苹果_1/1.csv",
+        "sha256": "8f84ff5b520f34588236c08d5d8424567e0e30720b4385dd150b89d4266e9b36",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.3512
+      },
+      {
+        "file": "氧化苹果_1/2.csv",
+        "sha256": "e64a1b3d1c8d3906eca04224f143324cf192e9e1b12475d5bd3464981dc2c3f0",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.2942
+      },
+      {
+        "file": "氧化苹果_1/3.csv",
+        "sha256": "18466e434385a80609a679f751020024d777f00a61c31d4111cd1d87a4de8437",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.2822
+      },
+      {
+        "file": "氧化苹果_1/4.csv",
+        "sha256": "9a7ebcdb3fae61908695be5bfdd2b02ecf5187c27878bcc42506cc460dc75b71",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.1862
+      },
+      {
+        "file": "氧化苹果_1/5.csv",
+        "sha256": "82a41eb683569b678c3befcc263eef4921c9d65454f493b7b59075319389a53c",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.1921
+      },
+      {
+        "file": "氧化苹果_1/6.csv",
+        "sha256": "beae6f66a558d02c7412a369c9d9ab7427d1abf2f5d942911f46062c90977f8a",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.2327
+      },
+      {
+        "file": "氧化苹果_1/7.csv",
+        "sha256": "967bf5d51a8131d35ae819aead9262f5fbdb4a9df54f02e4222b96373a95c12c",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.268
+      },
+      {
+        "file": "氧化苹果_1/8.csv",
+        "sha256": "b3b13506e484d08f6785f44cd3d4a98d74e6acae62f94308c67ccfd25d46df44",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.2337
+      },
+      {
+        "file": "氧化苹果_1/9.csv",
+        "sha256": "f2ca4cafa1b3f90cf7a23cc14cfdc2c6083fb5dd6f2e49e1319fcbf907bd9bb8",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.2149
+      },
+      {
+        "file": "氧化苹果_1/10.csv",
+        "sha256": "4daa2d4920ebb3a64b692d464fbb85bad24a97c175c0264bc11e12ec9ce88af1",
+        "legacy_label": "oxidized",
+        "predicted": "fresh",
+        "score": 0.18
+      }
+    ]
+  }
+}

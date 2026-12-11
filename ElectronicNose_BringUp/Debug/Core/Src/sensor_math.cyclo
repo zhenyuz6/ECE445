@@ -1,0 +1,4 @@
+../Core/Src/sensor_math.c:3:9:SensorMath_Crc8	4
+../Core/Src/sensor_math.c:19:6:SensorMath_DecodeSht31	3
+../Core/Src/sensor_math.c:36:6:SensorMath_VddaMv	7
+../Core/Src/sensor_math.c:55:10:SensorMath_AdcToMv	1

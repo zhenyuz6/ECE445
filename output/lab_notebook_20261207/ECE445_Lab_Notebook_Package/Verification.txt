@@ -1,0 +1,12 @@
+PACKAGE VERIFICATION
+Completed December 7, 2026.
+
+Notebook: 20 pages, 31 chronological entries.
+Language: English narrative, captions, chronology and package instructions.
+Review: All final notebook pages inspected. The final code-map header was rechecked after its width correction. Unchanged pages matched the preceding reviewed render pixel-for-pixel.
+Rendering: Native Microsoft Word PDF export; PDF pages rasterized with the bundled PDF renderer.
+Evidence: 9 retained PNG figures and 34 unchanged copied source files. All evidence-index paths were resolved. Copied source files match their original SHA-256 values.
+Data: Representative CSV/BIN examples are unchanged. No production firmware or classifier was edited to create this notebook.
+Chronology: Based on 128 completed conversation turns and retained artifacts. Undated preparation work and the approximate reset-recovery date are explicitly identified.
+Reset follow-up: Spontaneous next-day recovery is included; no component replacement is claimed.
+Archive: ZIP entries were checked for integrity and unsafe paths before delivery.

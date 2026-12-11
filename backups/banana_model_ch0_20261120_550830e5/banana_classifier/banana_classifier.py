@@ -1,0 +1,188 @@
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+from statistics import mean, median
+
+
+MODEL_PATH = Path(__file__).with_name("model.json")
+CHANNELS = ("ch0_mv", "ch1_mv", "ch2_mv")
+PREPROCESSING = {
+    "baseline_points": 8,
+    "search_points": 30,
+    "minimum_rise_mv": 10,
+    "mad_multiplier": 5,
+    "consecutive_points": 3,
+    "response_points": 30,
+    "slope_points": 15,
+    "filter": {
+        "hampel_radius": 3,
+        "hampel_sigma": 3,
+        "minimum_spike_mv": 12,
+        "smooth_radius": 2,
+    },
+}
+
+
+def read_csv(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if not set(CHANNELS).issubset(reader.fieldnames or ()):
+            raise ValueError(f"{path}: expected {', '.join(CHANNELS)}")
+        rows = []
+        for row in reader:
+            try:
+                sample = tuple(float(row[channel]) for channel in CHANNELS)
+                if not all(math.isfinite(value) for value in sample):
+                    raise ValueError
+            except (TypeError, ValueError) as error:
+                raise ValueError(f"{path}: invalid reading at line {reader.line_num}") from error
+            rows.append(sample)
+        return rows
+
+
+def linear_slope(values):
+    offsets = [index - (len(values) - 1) / 2 for index in range(len(values))]
+    return sum(x * y for x, y in zip(offsets, values)) / sum(x * x for x in offsets)
+
+
+def filter_ch0(values, settings):
+    cleaned = list(values)
+    outliers = []
+    radius = settings["hampel_radius"]
+    minimum = settings["minimum_spike_mv"]
+    for i, value in enumerate(values):
+        window = values[max(0, i - radius):i + radius + 1]
+        center = median(window)
+        mad = median(abs(v - center) for v in window)
+        limit = max(minimum, settings["hampel_sigma"] * 1.4826 * mad)
+        if abs(value - center) <= limit:
+            continue
+
+        # Require a local spike so a sustained step or ramp is preserved.
+        neighbors = values[max(0, i - 1):i] + values[i + 1:i + 2]
+        if value > max(neighbors) + minimum or value < min(neighbors) - minimum:
+            cleaned[i] = center
+            outliers.append(i)
+
+    smooth = []
+    radius = settings["smooth_radius"]
+    for i in range(len(cleaned)):
+        indices = range(max(0, i - radius), min(len(cleaned), i + radius + 1))
+        weights = [radius + 1 - abs(j - i) for j in indices]
+        smooth.append(sum(w * cleaned[j] for j, w in zip(indices, weights)) / sum(weights))
+    return smooth, outliers
+
+
+def extract_features(samples, settings, baseline=None):
+    baseline_points = settings["baseline_points"]
+    first_search = baseline_points if baseline is None else 0
+    if baseline is None:
+        baseline = samples[:baseline_points]
+    if len(baseline) < baseline_points:
+        raise ValueError(f"at least {baseline_points} pre-exposure readings are required")
+
+    centers = tuple(median(channel) for channel in zip(*baseline))
+    limits = tuple(
+        max(settings["minimum_rise_mv"],
+            settings["mad_multiplier"] * median(abs(value - center) for value in channel))
+        for channel, center in zip(zip(*baseline), centers)
+    )
+    delta = [tuple(value - center for value, center in zip(sample, centers)) for sample in samples]
+    rising = [sum(value >= limit for value, limit in zip(sample, limits)) >= 2 for sample in delta]
+    streak = settings["consecutive_points"]
+    search_end = min(first_search + settings["search_points"], len(samples) - streak + 1)
+    onset = next((i for i in range(first_search, search_end) if all(rising[i:i + streak])), None)
+    if onset is None:
+        raise ValueError("no sustained sensor rise in the onset search window")
+
+    response = delta[onset:onset + settings["response_points"]]
+    if len(response) < settings["response_points"]:
+        raise ValueError(f"at least {settings['response_points']} readings are required from onset")
+    ch0, ch1, ch2 = zip(*response)
+    sorted_ch0 = sorted(ch0)
+    position = 0.95 * (len(sorted_ch0) - 1)
+    lower = math.floor(position)
+    peak = sorted_ch0[lower] + (position - lower) * (sorted_ch0[lower + 1] - sorted_ch0[lower])
+
+    filter_settings = settings.get("filter", PREPROCESSING["filter"])
+    padding = filter_settings["hampel_radius"] + filter_settings["smooth_radius"]
+    start = max(0, onset - padding)
+    stop = onset + len(response)
+    smooth, outliers = filter_ch0([row[0] for row in delta[start:stop + padding]], filter_settings)
+    filtered = smooth[onset - start:stop - start]
+    features = {
+        "ch0_mean_mv": mean(ch0),
+        "ch1_mean_mv": mean(ch1),
+        "ch2_mean_mv": mean(ch2),
+        "ch0_p95_mv": peak,
+        "ch0_slope_mv_per_sample": linear_slope(ch0[:settings["slope_points"]]),
+        "ch0_filtered_peak_mv": max(filtered),
+        "ch0_filtered_slope_mv_per_sample": linear_slope(filtered[:settings["slope_points"]]),
+    }
+    trace = [round(value + centers[0], 3) for value in filtered]
+    outlier_samples = [i + start + 1 for i in outliers if onset <= i + start < stop]
+    return onset + 1, features, trace, outlier_samples
+
+
+def sigmoid(score):
+    tail = math.exp(-abs(score))
+    return 1 / (1 + tail) if score >= 0 else tail / (1 + tail)
+
+
+def classify_grade(score, thresholds):
+    if thresholds is None:
+        return "suspect_rotten" if score >= 0.5 else "fresh"
+    if score < thresholds["fresh_below"]:
+        return "fresh"
+    if score >= thresholds["suspect_at_or_above"]:
+        return "suspect_rotten"
+    return "normal"
+
+
+def predict(model, samples, baseline=None, variant=None):
+    if model["schema_version"] != 1:
+        raise ValueError("unsupported model schema version")
+    variant = variant or model["default_variant"]
+    if variant not in model["variants"]:
+        raise ValueError(f"unknown model variant: {variant}")
+    fitted = model["variants"][variant]
+    onset, features, trace, outlier_samples = extract_features(samples, model["preprocessing"], baseline)
+    logit = fitted["intercept"] + sum(
+        coefficient * (features[name] - center) / scale
+        for name, center, scale, coefficient in zip(
+            fitted["features"], fitted["center"], fitted["scale"], fitted["coefficient"]
+        )
+    )
+    score = sigmoid(logit)
+    return {
+        "label": "rotten" if logit >= 0 else "not_rotten",
+        "grade": classify_grade(score, model.get("grade_thresholds")),
+        "rotten_score": round(score, 4),
+        "variant": variant,
+        "onset_sample": onset,
+        "filtered_ch0_mv": trace,
+        "outlier_samples": outlier_samples,
+        "features": {name: round(value, 3) for name, value in features.items()},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Classify a banana from its UART collector CSV.")
+    parser.add_argument("csv", type=Path, help="continuous capture beginning with empty-chamber readings")
+    parser.add_argument("--baseline", type=Path, help="separate empty-chamber CSV for legacy captures")
+    parser.add_argument("--model", type=Path, default=MODEL_PATH, help="trained model JSON")
+    parser.add_argument("--variant", help="override the model's default variant (weighted, peak, curve or mean)")
+    args = parser.parse_args()
+    try:
+        model = json.loads(args.model.read_text(encoding="utf-8"))
+        baseline = read_csv(args.baseline) if args.baseline is not None else None
+        result = predict(model, read_csv(args.csv), baseline, args.variant)
+    except (OSError, ValueError, KeyError, csv.Error) as error:
+        parser.exit(2, f"inconclusive: {error}\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,19 @@
+Opening 'ElectronicNose_BringUp'.
+10:15:18 **** Build of configuration Debug for project ElectronicNose_BringUp ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m0 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F072xB -c -I../Core/Inc -I../Drivers/STM32F0xx_HAL_Driver/Inc -I../Drivers/STM32F0xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F0xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/sensor_monitor.c" -mcpu=cortex-m0 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F072xB -c -I../Core/Inc -I../Drivers/STM32F0xx_HAL_Driver/Inc -I../Drivers/STM32F0xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F0xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/sensor_monitor.d" -MT"Core/Src/sensor_monitor.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/sensor_monitor.o"
+arm-none-eabi-gcc -o "ElectronicNose_BringUp.elf" @"objects.list"   -mcpu=cortex-m0 -T"D:\STM32CubeIDE_1.19.0\final\ElectronicNose_BringUp\STM32F072CBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ElectronicNose_BringUp.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ElectronicNose_BringUp.elf
+ 
+arm-none-eabi-size  ElectronicNose_BringUp.elf 
+arm-none-eabi-objdump -h -S ElectronicNose_BringUp.elf  > "ElectronicNose_BringUp.list"
+   text	   data	    bss	    dec	    hex	filename
+  21836	    228	   2204	  24268	   5ecc	ElectronicNose_BringUp.elf
+Finished building: default.size.stdout
+ 
+Finished building: ElectronicNose_BringUp.list
+ 
+
+10:15:19 Build Finished. 0 errors, 0 warnings. (took 856ms)
+

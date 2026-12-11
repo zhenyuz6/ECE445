@@ -1,0 +1,17 @@
+oled_view_tests.c
+oled_view.c
+正在生成代码...
+E-NOSE  HEAT:0007
+CH   RAW     mV
+CH0 1234  990mV
+CH1 2345 1882mV
+CH2 3456 2772mV
+CH3    0    0mV
+T:25.30C RH:48.2%
+A1 V1 S1 12s
+PASS: OLED channel mapping, units, invalid/stale values, font layout and buffer bounds.
+oled_driver_tests.c
+oled_display.c
+oled_view.c
+正在生成代码...
+PASS: OLED I2C packets, GDDRAM layout, addresses, refresh, missing display, NACK/timeout recovery and timer rollover.

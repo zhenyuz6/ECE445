@@ -1,0 +1,50 @@
+[
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_detector\\DetectorForm.cs",
+    "Hash": "024AC8F7075D3270A641D96CC0E0040ED70BE01BCB92DB5F9CE0B3500F705989"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_detector\\banana_detector.exe",
+    "Hash": "B9F452CE96DDA4EC141FBAAFD10974E4E534ACD3ED98316D3124B427DA361078"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\banana_classifier.py",
+    "Hash": "EDBF636710BB1AEB0A920912C37FE85892D02E4E17C51FE18ADD076B777A07F0"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\model.json",
+    "Hash": "1527192D21BE83C4397303A907982857C12FA99E1E8CC81E33C0155138E1D5FB"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\pear_model.json",
+    "Hash": "0AE93EEC88753AEDF71BCCD1CC061D1B06F913B15373A22D4E65F3D27E4E2325"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_144149_9c89dc1e.csv",
+    "Hash": "6F64D9FE8F19BE06A308ED9A5FC55A7BE20CF99871BBB28C22B229ED47B841D0"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_151116_45769a6d.csv",
+    "Hash": "437C3B2F6D8C382514847B8F12BE7D6A97FE1AF5B59B1CA10537A374877906B1"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_152312_c291a06c.csv",
+    "Hash": "793848BDFD369CC9C9FCA9DB310B28F27D83FDCE7990331289B14C169F90DE44"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_153438_4a2038e5.csv",
+    "Hash": "FD761F7C0F6E5B4063A0130FBDB243F445DAB0DFCD849F5ABEF4BEE9F24BC50C"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_153642_5419e41c.csv",
+    "Hash": "01AEE723358A10C296DB56C93306126EC76F2AC30BA8536334D5612C5B697C9E"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_154134_35ecb174.csv",
+    "Hash": "4C286B8878490E284C4586DE288F4EC93F47CA0D0786CEF8819216181014383C"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_154509_b85a0544.csv",
+    "Hash": "0C920214D21349179ED7CA2C3AECE2F0D0CC414B6395F62DA625C6F42876925B"
+  }
+]

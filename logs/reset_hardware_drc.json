@@ -1,0 +1,914 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-01T12:15:38",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "ElectronicNose_STM32(2).kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H3 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 101.0
+                    },
+                    "uuid": "3c0cad6a-8bea-4ca1-bd44-babb8ac80345"
+                },
+                {
+                    "description": "填充区[/3V3]在 F.Cu 上, 优先级 1",
+                    "pos": {
+                        "x": 140.25,
+                        "y": 4.0
+                    },
+                    "uuid": "8967577d-42fd-412d-af1b-033355ff48e6"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H2 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 14.0
+                    },
+                    "uuid": "95a07d47-0822-485d-a029-95d2d425354b"
+                },
+                {
+                    "description": "填充区[/3V3]在 F.Cu 上, 优先级 1",
+                    "pos": {
+                        "x": 140.25,
+                        "y": 4.0
+                    },
+                    "uuid": "8967577d-42fd-412d-af1b-033355ff48e6"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H4 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 101.0
+                    },
+                    "uuid": "0ceddae8-ebd4-4194-8aef-d1f48ddaf1cc"
+                },
+                {
+                    "description": "填充区[/3V3]在 F.Cu 上, 优先级 1",
+                    "pos": {
+                        "x": 140.25,
+                        "y": 4.0
+                    },
+                    "uuid": "8967577d-42fd-412d-af1b-033355ff48e6"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 14.0
+                    },
+                    "uuid": "3205c27f-0ee8-4c46-a90a-c437afaf2297"
+                },
+                {
+                    "description": "填充区[/3V3]在 F.Cu 上, 优先级 1",
+                    "pos": {
+                        "x": 140.25,
+                        "y": 4.0
+                    },
+                    "uuid": "8967577d-42fd-412d-af1b-033355ff48e6"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1944 mm)",
+            "items": [
+                {
+                    "description": "F.Cu 上 J1 的焊盘 A1 [/GND]",
+                    "pos": {
+                        "x": 15.93,
+                        "y": 80.8
+                    },
+                    "uuid": "fe4a647b-429c-4b5a-bdeb-3da5e99eb245"
+                },
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 81.11
+                    },
+                    "uuid": "77d931fa-46c7-4704-becd-1ac127d6e72b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H3 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 101.0
+                    },
+                    "uuid": "3c0cad6a-8bea-4ca1-bd44-babb8ac80345"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 14.0
+                    },
+                    "uuid": "3205c27f-0ee8-4c46-a90a-c437afaf2297"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H2 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 14.0
+                    },
+                    "uuid": "95a07d47-0822-485d-a029-95d2d425354b"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 81.11
+                    },
+                    "uuid": "77d931fa-46c7-4704-becd-1ac127d6e72b"
+                },
+                {
+                    "description": "填充区[/GND]在 F.Cu 上, 优先级 0",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 10.5
+                    },
+                    "uuid": "e8f42e8d-fe29-48f6-9520-5f991be8375f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "H4 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 101.0
+                    },
+                    "uuid": "0ceddae8-ebd4-4194-8aef-d1f48ddaf1cc"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 81.11
+                    },
+                    "uuid": "77d931fa-46c7-4704-becd-1ac127d6e72b"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 0",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 10.5
+                    },
+                    "uuid": "5d915849-fe6a-46c9-9550-833a24ab13f0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 81.11
+                    },
+                    "uuid": "77d931fa-46c7-4704-becd-1ac127d6e72b"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1944 mm)",
+            "items": [
+                {
+                    "description": "F.Cu 上 J1 的焊盘 A12 [/GND]",
+                    "pos": {
+                        "x": 15.93,
+                        "y": 87.2
+                    },
+                    "uuid": "22d1f3de-311d-4935-934b-637dd1bb22af"
+                },
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 86.89
+                    },
+                    "uuid": "fe43a7bf-2e3b-4695-b4d6-89a3e90b4327"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 86.89
+                    },
+                    "uuid": "fe43a7bf-2e3b-4695-b4d6-89a3e90b4327"
+                },
+                {
+                    "description": "填充区[/GND]在 F.Cu 上, 优先级 0",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 10.5
+                    },
+                    "uuid": "e8f42e8d-fe29-48f6-9520-5f991be8375f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 86.89
+                    },
+                    "uuid": "fe43a7bf-2e3b-4695-b4d6-89a3e90b4327"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 0",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 10.5
+                    },
+                    "uuid": "5d915849-fe6a-46c9-9550-833a24ab13f0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1505 mm)",
+            "items": [
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 86.89
+                    },
+                    "uuid": "fe43a7bf-2e3b-4695-b4d6-89a3e90b4327"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1944 mm)",
+            "items": [
+                {
+                    "description": "F.Cu 上 J1 的焊盘 B1 [/GND]",
+                    "pos": {
+                        "x": 15.93,
+                        "y": 87.2
+                    },
+                    "uuid": "4ac9c20e-5931-4003-b004-894f61a2afa6"
+                },
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 86.89
+                    },
+                    "uuid": "fe43a7bf-2e3b-4695-b4d6-89a3e90b4327"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "孔间距违规 (<电路板配置> 中的 \"孔\" 约束 间距 0.2500 mm; 实际 0.1944 mm)",
+            "items": [
+                {
+                    "description": "F.Cu 上 J1 的焊盘 B12 [/GND]",
+                    "pos": {
+                        "x": 15.93,
+                        "y": 80.8
+                    },
+                    "uuid": "92aa2786-43a9-409a-a5ef-d564db654a0d"
+                },
+                {
+                    "description": "J1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 14.855,
+                        "y": 81.11
+                    },
+                    "uuid": "77d931fa-46c7-4704-becd-1ac127d6e72b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2400 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 78.0
+                    },
+                    "uuid": "7c00302e-1f98-4dea-afc5-f62a278e825f"
+                },
+                {
+                    "description": "走线 [/GND] (F.Cu), 长度: 9.6596 mm",
+                    "pos": {
+                        "x": 109.51,
+                        "y": 79.8157
+                    },
+                    "uuid": "d4480a57-16eb-4808-beba-6f62981f364f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2400 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 77.0
+                    },
+                    "uuid": "9c9ff0f2-9015-4a5e-8703-ee538b9ecb22"
+                },
+                {
+                    "description": "走线 [/GND] (F.Cu), 长度: 9.6596 mm",
+                    "pos": {
+                        "x": 109.51,
+                        "y": 79.8157
+                    },
+                    "uuid": "d4480a57-16eb-4808-beba-6f62981f364f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2400 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 128.0,
+                        "y": 78.0
+                    },
+                    "uuid": "e29d4ccd-0622-4c36-9bf1-27492417bc5b"
+                },
+                {
+                    "description": "走线 [/GND] (F.Cu), 长度: 9.6596 mm",
+                    "pos": {
+                        "x": 109.51,
+                        "y": 79.8157
+                    },
+                    "uuid": "d4480a57-16eb-4808-beba-6f62981f364f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.4389 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 93.0
+                    },
+                    "uuid": "d57da1ae-3b90-4dfd-8751-072a51c20c33"
+                },
+                {
+                    "description": "走线 [/3V3] (B.Cu), 长度: 1.1940 mm",
+                    "pos": {
+                        "x": 109.374,
+                        "y": 91.7125
+                    },
+                    "uuid": "733bbbb8-0178-45bb-a9e1-26866564200f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.4389 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 92.0
+                    },
+                    "uuid": "a91a4e14-7663-4507-b108-ee7392dd9d4e"
+                },
+                {
+                    "description": "走线 [/3V3] (B.Cu), 长度: 1.1940 mm",
+                    "pos": {
+                        "x": 109.374,
+                        "y": 91.7125
+                    },
+                    "uuid": "733bbbb8-0178-45bb-a9e1-26866564200f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.3959 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 93.0
+                    },
+                    "uuid": "d57da1ae-3b90-4dfd-8751-072a51c20c33"
+                },
+                {
+                    "description": "走线 [/3V3] (B.Cu), 长度: 4.7744 mm",
+                    "pos": {
+                        "x": 112.75,
+                        "y": 88.3365
+                    },
+                    "uuid": "ae0b199e-6b62-48e3-b38c-57efadf7884e"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.3959 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 92.0
+                    },
+                    "uuid": "a91a4e14-7663-4507-b108-ee7392dd9d4e"
+                },
+                {
+                    "description": "走线 [/3V3] (B.Cu), 长度: 4.7744 mm",
+                    "pos": {
+                        "x": 112.75,
+                        "y": 88.3365
+                    },
+                    "uuid": "ae0b199e-6b62-48e3-b38c-57efadf7884e"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2005 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "cca7fe8b-1bf0-479b-962d-626aa8b7aba0"
+                },
+                {
+                    "description": "填充区[/3V3]在 F.Cu 上, 优先级 1",
+                    "pos": {
+                        "x": 140.25,
+                        "y": 4.0
+                    },
+                    "uuid": "8967577d-42fd-412d-af1b-033355ff48e6"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2005 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 78.0
+                    },
+                    "uuid": "7c00302e-1f98-4dea-afc5-f62a278e825f"
+                },
+                {
+                    "description": "填充区[/GND]在 F.Cu 上, 优先级 0",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 10.5
+                    },
+                    "uuid": "e8f42e8d-fe29-48f6-9520-5f991be8375f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2005 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 93.0
+                    },
+                    "uuid": "d57da1ae-3b90-4dfd-8751-072a51c20c33"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 0",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 10.5
+                    },
+                    "uuid": "5d915849-fe6a-46c9-9550-833a24ab13f0"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2005 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "cca7fe8b-1bf0-479b-962d-626aa8b7aba0"
+                },
+                {
+                    "description": "填充区[/GND]在 B.Cu 上, 优先级 2",
+                    "pos": {
+                        "x": -4.0,
+                        "y": 3.0
+                    },
+                    "uuid": "a4f87dba-6208-4c7e-96df-10365b4f6412"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2750 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 105.0
+                    },
+                    "uuid": "e299e928-bca4-477c-8c25-7838cf99bfe4"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 SH [/GND]",
+                    "pos": {
+                        "x": 11.175,
+                        "y": 79.68
+                    },
+                    "uuid": "2bb21dec-9149-4c39-8585-aee82fa71138"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "电路板边缘间距违规 (<电路板配置> 中的 \"板边\" 约束 间距 0.5000 mm; 实际 0.2750 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 105.0
+                    },
+                    "uuid": "e299e928-bca4-477c-8c25-7838cf99bfe4"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 SH [/GND]",
+                    "pos": {
+                        "x": 11.175,
+                        "y": 88.32
+                    },
+                    "uuid": "5733ae4d-e991-446a-852d-4d54e30d9336"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/UART_TX] (F.Cu), 长度: 0.0006 mm",
+                    "pos": {
+                        "x": 72.1625,
+                        "y": 84.25
+                    },
+                    "uuid": "05643967-31c3-48a4-8825-a78955357681"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/UART_TX] (F.Cu), 长度: 9.0546 mm",
+                    "pos": {
+                        "x": 72.1629,
+                        "y": 84.2504
+                    },
+                    "uuid": "7ce91a49-96f7-4d14-a40d-923c17f2256f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/SWCLK] (F.Cu), 长度: 1.4954 mm",
+                    "pos": {
+                        "x": 95.95,
+                        "y": 98.73
+                    },
+                    "uuid": "190375ea-18df-480d-9ee6-f369eef23c5e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/SWCLK] (F.Cu), 长度: 0.2089 mm",
+                    "pos": {
+                        "x": 97.4454,
+                        "y": 98.73
+                    },
+                    "uuid": "6b85d417-c4f8-4b9b-a6bd-663dc6a49f7c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/I2C_SDA] (F.Cu), 长度: 0.5700 mm",
+                    "pos": {
+                        "x": 118.825,
+                        "y": 84.25
+                    },
+                    "uuid": "39c87ed9-0614-4cbc-a1ce-bf7489a87ab5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/I2C_SDA] (F.Cu), 长度: 0.0320 mm",
+                    "pos": {
+                        "x": 118.223,
+                        "y": 84.25
+                    },
+                    "uuid": "eb2d541c-4180-43b8-8d7d-37a118da24bd"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/GAS_DIV4] (F.Cu), 长度: 12.0391 mm",
+                    "pos": {
+                        "x": 96.9369,
+                        "y": 69.2756
+                    },
+                    "uuid": "05032210-4fc7-4641-805a-7da10564bfd6"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1874 mm)",
+            "items": [
+                {
+                    "description": "走线 [/GAS_DIV4] (F.Cu), 长度: 0.1052 mm",
+                    "pos": {
+                        "x": 96.8625,
+                        "y": 69.35
+                    },
+                    "uuid": "8cd634b8-2f56-4533-af9f-6b1be8cc124c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1500 mm)",
+            "items": [
+                {
+                    "description": "走线 [/SHT_RESET] (F.Cu), 长度: 0.5520 mm",
+                    "pos": {
+                        "x": 121.175,
+                        "y": 85.25
+                    },
+                    "uuid": "095bab13-dc2b-4e79-90af-584ff044a7a5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1500 mm)",
+            "items": [
+                {
+                    "description": "走线 [/SHT_RESET] (F.Cu), 长度: 0.2210 mm",
+                    "pos": {
+                        "x": 121.974,
+                        "y": 85.2767
+                    },
+                    "uuid": "49b3d195-d764-4203-a4a0-fcd2d86b2da5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "走线宽度 (电路板配置约束 最小宽度 0.2000 mm; 实际 0.1500 mm)",
+            "items": [
+                {
+                    "description": "走线 [/SHT_RESET] (F.Cu), 长度: 0.0373 mm",
+                    "pos": {
+                        "x": 121.753,
+                        "y": 85.2767
+                    },
+                    "uuid": "4ad63430-f41a-4071-b0dc-c410190914ef"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        }
+    ]
+}

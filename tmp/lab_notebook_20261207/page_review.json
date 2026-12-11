@@ -1,0 +1,282 @@
+[
+  {
+    "page": 1,
+    "words": 256,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "1",
+      "Electronic Nose Lab Notebook"
+    ],
+    "last": [
+      "index, original machine logs, representative unchanged data files, and retained figures at full",
+      "resolution. English source notes explain the earlier records and the later reset clarification. The",
+      "conversation date index supports chronology without duplicating the full chat."
+    ]
+  },
+  {
+    "page": 2,
+    "words": 173,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "2",
+      "Chronological overview"
+    ],
+    "last": [
+      "Dec 6 Matching interface and baseline-increment evidence figures E30",
+      "Detailed entries follow. Evidence IDs refer to Evidence_Index.csv and to the files under",
+      "Evidence/."
+    ]
+  },
+  {
+    "page": 3,
+    "words": 343,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "3",
+      "Development entries"
+    ],
+    "last": [
+      "clock, a periodic heartbeat, and initially inactive heater outputs. Observation and outcome: STM32CubeIDE completed the first-stage build with 0 errors and 0",
+      "warnings. This was a build result; the first-stage note did not yet claim a successful board",
+      "download."
+    ]
+  },
+  {
+    "page": 4,
+    "words": 375,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "4",
+      "Follow-up: Connect ST-Link and verify both download and continued execution. Evidence: L01: build_stage1.log; first-stage configuration note reviewed in the project. 2026-10-29"
+    ],
+    "last": [
+      "initialization, while leaving the other heater outputs inactive at this stage. I rebuilt and",
+      "downloaded the firmware, then checked the running state with Live Expressions. Observation and outcome: The recorded heater mask was 1 and the firmware continued",
+      "sampling without recorded ADC or I2C errors. During warm-up, the first channel was about"
+    ]
+  },
+  {
+    "page": 5,
+    "words": 373,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "5",
+      "RAW 1315 and 1056 mV. These readings documented operation during warm-up rather than a"
+    ],
+    "last": [
+      "PC UART connection. Work performed: Following the TA discussion, I developed support for a 128 x 64 SSD1306",
+      "OLED sharing PB6/SCL and PB7/SDA with the SHT31. The display showed four channel",
+      "values, temperature, humidity, validity flags, and elapsed operation time."
+    ]
+  },
+  {
+    "page": 6,
+    "words": 382,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "6",
+      "Observation and outcome: The ARM build completed with 0 errors and 0 warnings. Host tests"
+    ],
+    "last": [
+      "Problem or objective: The preceding day's reset/startup symptom needed a follow-up outcome. Work performed: In my retrospective update on 2026-12-07, I clarified that the reset voltage",
+      "and normal operation recovered spontaneously after about one day. No dedicated hardware",
+      "repair was performed for this issue."
+    ]
+  },
+  {
+    "page": 7,
+    "words": 362,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "7",
+      "Observation and outcome: The symptom is recorded as recovered, rather than as an ongoing"
+    ],
+    "last": [
+      "E14. Confirm UART reception after D3 removal",
+      "Problem or objective: After we removed D3, the apparent serial output needed to be checked",
+      "and decoded."
+    ]
+  },
+  {
+    "page": 8,
+    "words": 385,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "8",
+      "Work performed: I read COM3 at the existing serial settings and checked the received fields"
+    ],
+    "last": [
+      "E17. Compare candidate banana-response features",
+      "Problem or objective: The early data included different record lengths and different delays",
+      "between fruit insertion and recording."
+    ]
+  },
+  {
+    "page": 9,
+    "words": 375,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "9",
+      "Work performed: I compared baseline-subtracted response means, peak-like values, and fitted"
+    ],
+    "last": [
+      "outcomes in its binary grouped comparison. Normal represented an intermediate score band, rather than a separately trained third biological class. Follow-up: Continue checking borderline records using the saved curve, not only the displayed",
+      "label. Evidence: Conversation dated 2026-11-09; M01: model-development summary; D03: continuous-recording",
+      "examples."
+    ]
+  },
+  {
+    "page": 10,
+    "words": 372,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "10",
+      "E20. Add smoothing and slope features; repair model-file access"
+    ],
+    "last": [
+      "voltage from the packet's raw ADC and VDDA. I also distinguished the local GDB server",
+      "connection from the COM3 UART connection. Observation and outcome: The firmware changes compiled and passed the recorded",
+      "voltage/display tests. A PC readback check showed a stable derived CH3 near 1519-1521 mV."
+    ]
+  },
+  {
+    "page": 11,
+    "words": 395,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "11",
+      "The debug error was narrowed to target communication, rather than a Tera Term serial-port"
+    ],
+    "last": [
+      "Problem or objective: The collection and detection programs needed consistent English",
+      "controls and result text for demonstration and documentation. Work performed: I translated buttons, prompts, table headings, charts, history views, errors, and result labels in both programs. I rebuilt the applications and checked normal and minimum",
+      "window sizes."
+    ]
+  },
+  {
+    "page": 12,
+    "words": 364,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "12",
+      "Observation and outcome: The collector and detector had English interfaces while retaining the"
+    ],
+    "last": [
+      "E28. Review an apple false-positive and improve the response window",
+      "Problem or objective: An apple we identified as fresh was reported as Suspected Oxidation by",
+      "the earlier apple analysis."
+    ]
+  },
+  {
+    "page": 13,
+    "words": 370,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "13",
+      "Work performed: I replayed the saved recording, traced its feature values, and compared the"
+    ],
+    "last": [
+      "analysis boundaries. Observation and outcome: The baseline was 984.5 mV. The raw peak increment was 68.5 mV, while the filtered peak used by the analysis was 40.5 mV. Dashed lines marked records 13 and",
+      "23, the excluded interval comprised records 13-22, and features used records 23-52. The replay",
+      "result was Fresh. Evidence: D05: original recording; F08: full replay; F09: baseline-increment figure; M03: figure provenance."
+    ]
+  },
+  {
+    "page": 14,
+    "words": 129,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "14",
+      "Appendix A. Software and data path"
+    ],
+    "last": [
+      "generation. The collection CSV uses ch0_mv, ch1_mv, ch2_mv, ch3_mv, temperature_c, and",
+      "humidity_rh_pct. Detector recordings additionally keep elapsed_s and mcu_ms. The PC",
+      "application first saves the recording, then loads the matching fruit analysis and displays its result."
+    ]
+  },
+  {
+    "page": 15,
+    "words": 296,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "15",
+      "Appendix B. Calculations used in the project"
+    ],
+    "last": [
+      "Reference replay; no independent held- out result. Temperature and humidity were saved as contextual measurements. The gas-channel labels in",
+      "the interface identify sensor-response categories; the reported values remain voltages rather than",
+      "calibrated gas concentrations."
+    ]
+  },
+  {
+    "page": 16,
+    "words": 102,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "16",
+      "Appendix C. Selected evidence figures"
+    ],
+    "last": [
+      "layout examples, not measurements from a photographed screen.",
+      "Figure 2. D3 location identified from the PCB export during the November 6 UART investigation. The",
+      "successful November 8 receive log provides the later before/after functional evidence."
+    ]
+  },
+  {
+    "page": 17,
+    "words": 34,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "17",
+      "Figure 3. English collector interface test retained on November 20. This is a software test-packet capture; the"
+    ],
+    "last": [
+      "17",
+      "Figure 3. English collector interface test retained on November 20. This is a software test-packet capture; the",
+      "original November 8 UART log separately documents physical reception."
+    ]
+  },
+  {
+    "page": 18,
+    "words": 33,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "18",
+      "Figure 4. Four independent channel plots replaying the saved fresh-pear reference during the November 25"
+    ],
+    "last": [
+      "18",
+      "Figure 4. Four independent channel plots replaying the saved fresh-pear reference during the November 25",
+      "interface review. Independent vertical axes make each channel's change visible."
+    ]
+  },
+  {
+    "page": 19,
+    "words": 39,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "19",
+      "Figure 5. Full historical replay prepared December 6 from a November 20 banana record. The shaded"
+    ],
+    "last": [
+      "19",
+      "Figure 5. Full historical replay prepared December 6 from a November 20 banana record. The shaded",
+      "interval between the dashed boundaries is omitted from feature extraction, while raw readings remain visible."
+    ]
+  },
+  {
+    "page": 20,
+    "words": 82,
+    "first": [
+      "ECE 445 Team 29 Electronic Nose Development",
+      "20",
+      "Figure 6. Increase above baseline for the same banana record. Baseline 984.5 mV; raw peak increment 68.5"
+    ],
+    "last": [
+      "This retrospective compilation was completed on December 7, 2026. It incorporates my",
+      "clarification that the reset/startup condition recovered after about one day. No new hardware",
+      "measurements or model-training runs were performed in preparing this notebook."
+    ]
+  }
+]

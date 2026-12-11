@@ -1,0 +1,5 @@
+{
+  "model_sha256": "4C71752883D37300B454A9BCE76E7A1F1966FBCB762A0B6F1B2F50706F62D548",
+  "backup_purpose": "CH0 model before CH0-CH2 retraining",
+  "source": "tools/banana_classifier/model.json"
+}

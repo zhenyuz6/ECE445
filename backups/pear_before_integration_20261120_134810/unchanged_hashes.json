@@ -1,0 +1,22 @@
+[
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\model.json",
+    "Hash": "1527192D21BE83C4397303A907982857C12FA99E1E8CC81E33C0155138E1D5FB"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\apple_model.json",
+    "Hash": "828B580A98C2C3FA3AF3F955DAE3EE8647AF281C5CC520625FA1DCC10E01524E"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\uart_collector\\uart_collector.exe",
+    "Hash": "28BFB2A341043F7AACAA81C4A3DAB8B6C2785689F936F8489EBE9C258F1A7F88"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\pear_training\\新鲜梨_1\\1.csv",
+    "Hash": "4ABBF05DDBF9EF5A6BFE8973441924A8E536C6C13B30163227B7E507AB7B6396"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\pear_training\\氧化梨_1\\1.csv",
+    "Hash": "8FA3CAC00C30A60D05EE4DCA51C691067600FBDBB0915612183CFE6C8A0678AA"
+  }
+]

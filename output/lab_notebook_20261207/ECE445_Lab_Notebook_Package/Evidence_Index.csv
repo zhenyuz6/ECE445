@@ -1,0 +1,44 @@
+﻿id,kind,date,file,description
+L01,Original saved log,2026-10-24,Evidence/Logs/Build_Stage1_20261024.log,Original first-stage ARM build output.
+L03,Original saved log,2026-10-29,Evidence/Logs/Build_Sensor_Monitor_20261029.log,Original ADC and SHT31 firmware build output.
+L04,Original saved log,2026-10-29,Evidence/Logs/Build_First_Heater_20261029.log,Original first-heater firmware build output.
+L05,Original saved log,2026-11-01,Evidence/Logs/Build_Three_Heaters_20261101.log,Original three-heater firmware build output.
+L07,Original saved log,2026-11-01,Evidence/Logs/UART_Initial_No_Data_20261101.log,COM3 opened but no valid data was received.
+L09,Original saved log,2026-11-01,Evidence/Logs/OLED_Host_Validation_20261101.md,Original English OLED build and host-test record; simulated tests are identified.
+L10,Original saved log,2026-11-01,Evidence/Logs/Build_OLED_20261101.log,Original OLED firmware build output.
+L14,Original saved log,2026-11-06,Evidence/Logs/UART_TX_Connected_20261106.log,Original zero-byte/BREAK comparison log.
+L15,Original saved log,2026-11-06,Evidence/Logs/UART_RX_Disconnected_20261106.log,Original disconnected-RX comparison log.
+L17,Original saved log,2026-11-08,Evidence/Logs/UART_After_D3_Removal_20261108.log,"Original successful capture: 777 bytes, 12 valid rows."
+F01,Image with stated provenance,2026-11-01,Evidence/Images/OLED_Framebuffer_Preview.png,Host-generated OLED preview with simulated values; not a board photograph.
+F02,Image with stated provenance,2026-11-06,Evidence/Images/UART_D3_Location.png,"Rendering from the supplied PCB, used to locate D3 and J3; not a photograph."
+F03,Image with stated provenance,2026-11-06,Evidence/Images/UART_D3_Copper_Route.png,PCB copper-route interpretation for the UART TX branch.
+F04,Image with stated provenance,2026-11-20,Evidence/Images/Collector_English_UI_Test.png,English collector layout test with a test packet; not a live fruit measurement.
+F05,Image with stated provenance,2026-11-20,Evidence/Images/Banana_Detector_English_Replay.png,Historical banana replay used for the English interface review.
+F06,Image with stated provenance,2026-11-25,Evidence/Images/Apple_Four_Chart_Replay.png,Saved apple data replay in the four-chart interface.
+F07,Image with stated provenance,2026-11-25,Evidence/Images/Pear_Four_Chart_Replay.png,Saved pear reference replay in the four-chart interface.
+F08,Image with stated provenance,2026-12-06,Evidence/Images/Full_Interface_Transient_Replay.png,Full historical replay of a November 20 banana record; two boundaries mark the skipped transient.
+F09,Image with stated provenance,2026-12-06,Evidence/Images/Increase_Above_Baseline.png,Raw and filtered baseline-relative response from the same recording as F08.
+D01,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/UART_After_D3_Removal.bin,Original UART byte capture matching L17.
+D02,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Banana_Legacy_Baseline.csv,Example separate baseline from the first rotten-banana group.
+D02,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Banana_Legacy_Response.csv,Example response paired with the legacy baseline.
+D03,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Banana_Continuous_Rotten_Example.csv,Example continuous rotten-banana recording.
+D03,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Banana_Continuous_Fresh_Example.csv,Example continuous fresh-banana recording.
+D04,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Banana_Model_Access_Review_20261109.csv,Saved recording associated with the model-file access error.
+D05,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Banana_Transient_Example_20261120.csv,Unchanged measurement behind F08 and F09.
+D06,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Apple_Original_Fresh_Example.csv,Example from the original ten-record fresh-apple class.
+D06,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Apple_Original_Oxidized_Example.csv,Example from the original ten-record oxidized-apple class.
+D07,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Pear_Fresh_Reference.csv,Original fresh pear reference.
+D07,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Pear_Oxidized_Reference.csv,Original oxidized pear reference.
+D08,Unchanged source data example,See associated notebook entry,Evidence/Data_Examples/Apple_Response_Review_20261202.csv,Saved record used to investigate an apple false-positive.
+R01,Previously prepared English report,2026-11-01,Evidence/Reports/Individual_Progress_Report_20261101.pdf,"Earlier report, included as documentation of work completed at that stage."
+M02,Saved numerical analysis,2026-11-25,Evidence/Analysis/Channel_Response_Summary_20261125.json,Retained per-channel response summaries and source-file hashes.
+M03,Saved figure provenance,2026-12-06,Evidence/Analysis/Transient_Figure_Provenance_20261206.json,"Original recording/model hashes, sampling windows, and figure values."
+L02,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L06,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L08,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L11,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L12,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L13,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L16,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+L18,English source summary,See note heading,Evidence/English_Source_Notes.txt,See the matching numbered note. Original machine logs are included where applicable.
+M01,English analysis summary,Prepared 2026-12-07,Evidence/Analysis/Model_Development_Summary_EN.json,"Methods, sample units, original apple evaluation, and current banana evaluation."

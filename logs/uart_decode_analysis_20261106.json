@@ -1,0 +1,111 @@
+{
+  "input": "D:\\STM32CubeIDE_1.19.0\\final\\logs\\uart_check_20261106_capture.bin",
+  "byte_count": 70352,
+  "top_bytes": [
+    {
+      "hex": "DB",
+      "count": 8394
+    },
+    {
+      "hex": "FF",
+      "count": 5095
+    },
+    {
+      "hex": "55",
+      "count": 4728
+    },
+    {
+      "hex": "92",
+      "count": 3284
+    },
+    {
+      "hex": "FB",
+      "count": 2544
+    },
+    {
+      "hex": "AD",
+      "count": 1690
+    },
+    {
+      "hex": "B5",
+      "count": 1684
+    },
+    {
+      "hex": "6D",
+      "count": 1667
+    },
+    {
+      "hex": "5B",
+      "count": 1606
+    },
+    {
+      "hex": "ED",
+      "count": 1383
+    },
+    {
+      "hex": "AB",
+      "count": 1370
+    },
+    {
+      "hex": "7F",
+      "count": 1336
+    }
+  ],
+  "original": {
+    "name": "original",
+    "valid_rows": 0,
+    "examples": [],
+    "csv_character_fraction": 0.00925,
+    "numeric_runs_with_4_fields": 0,
+    "longest_numeric_csv_run": 0,
+    "commas": 15,
+    "cr": 5,
+    "lf": 13,
+    "boot_message": false,
+    "header": false
+  },
+  "tested_transformations": 61,
+  "total_valid_rows": 0,
+  "transformations_with_4_field_numeric_runs": [],
+  "best_csv_character_fraction": [
+    {
+      "name": "strip_high_bit",
+      "valid_rows": 0,
+      "examples": [],
+      "csv_character_fraction": 0.07996,
+      "numeric_runs_with_4_fields": 0,
+      "longest_numeric_csv_run": 0,
+      "commas": 63,
+      "cr": 18,
+      "lf": 23,
+      "boot_message": false,
+      "header": false
+    },
+    {
+      "name": "byte_reverse_bits=True,invert=True,bitstream_offset=7",
+      "valid_rows": 0,
+      "examples": [],
+      "csv_character_fraction": 0.06601,
+      "numeric_runs_with_4_fields": 0,
+      "longest_numeric_csv_run": 0,
+      "commas": 221,
+      "cr": 93,
+      "lf": 197,
+      "boot_message": false,
+      "header": false
+    },
+    {
+      "name": "byte_reverse_bits=False,invert=True,bitstream_offset=7",
+      "valid_rows": 0,
+      "examples": [],
+      "csv_character_fraction": 0.06433,
+      "numeric_runs_with_4_fields": 0,
+      "longest_numeric_csv_run": 0,
+      "commas": 134,
+      "cr": 88,
+      "lf": 365,
+      "boot_message": false,
+      "header": false
+    }
+  ]
+}

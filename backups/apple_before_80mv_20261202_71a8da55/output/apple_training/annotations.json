@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sessions": [
+    {
+      "directory": "正常苹果_20261202",
+      "group": "normal_session_20261202",
+      "label": "fresh",
+      "display_label": "正常／未氧化",
+      "label_basis": "user_assigned",
+      "specimen_identity": "user_reported_same_apple",
+      "notes": "User explicitly assigned these three recordings of the same apple to the fresh/normal class. Labels describe the operator-defined reference condition. Response voltages are not chemical concentrations.",
+      "recordings": [
+        {
+          "file": "1.csv",
+          "sha256": "6f64d9fe8f19be06a308ed9a5fc55a7be20cf99871bbb28c22b229ed47b841d0",
+          "source": "output/apple_detection/apple_20261202_144149_9c89dc1e.csv"
+        },
+        {
+          "file": "2.csv",
+          "sha256": "437c3b2f6d8c382514847b8f12be7d6a97fe1af5b59b1ca10537a374877906b1",
+          "source": "output/apple_detection/apple_20261202_151116_45769a6d.csv"
+        },
+        {
+          "file": "3.csv",
+          "sha256": "793848bdfd369cc9c9fca9db310b28f27d83fdce7990331289b14c169f90de44",
+          "source": "output/apple_detection/apple_20261202_152312_c291a06c.csv"
+        }
+      ]
+    }
+  ],
+  "decision_profile": {
+    "method": "acetone_normal_envelope",
+    "reference_group": "normal_session_20261202",
+    "minimum_margin_mv": 10.0,
+    "relative_margin": 0.25,
+    "baseline_noise_multiplier": 5.0,
+    "threshold_step_mv": 5.0,
+    "sustained_points": 5,
+    "threshold_override_mv": 120.0
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "fruit": "apple",
+  "channel_count": 4,
+  "positive_label": "oxidized",
+  "negative_label": "fresh",
+  "default_variant": "apple_four_channel",
+  "preprocessing": {
+    "baseline_points": 8,
+    "search_points": 30,
+    "minimum_rise_mv": 10,
+    "mad_multiplier": 5,
+    "consecutive_points": 3,
+    "response_points": 30,
+    "slope_points": 15,
+    "filter": {
+      "hampel_radius": 3,
+      "hampel_sigma": 3,
+      "minimum_spike_mv": 12,
+      "smooth_radius": 2
+    },
+    "exposure_start_index": 10
+  },
+  "grade_thresholds": {
+    "fresh_below": 0.5,
+    "suspect_at_or_above": 0.5
+  },
+  "grade_labels": {
+    "fresh": "fresh",
+    "normal": "uncertain",
+    "suspect_rotten": "oxidized"
+  },
+  "l2": 0.25,
+  "variants": {
+    "apple_four_channel": {
+      "features": [
+        "ch0_filtered_peak_mv",
+        "ch0_slope_mv_per_sample",
+        "ch0_filtered_slope_mv_per_sample",
+        "ch1_filtered_peak_mv",
+        "ch1_slope_mv_per_sample",
+        "ch1_filtered_slope_mv_per_sample",
+        "ch2_filtered_peak_mv",
+        "ch2_slope_mv_per_sample",
+        "ch2_filtered_slope_mv_per_sample",
+        "ch3_filtered_peak_mv",
+        "ch3_slope_mv_per_sample",
+        "ch3_filtered_slope_mv_per_sample"
+      ],
+      "center": [
+        30.049999999999994,
+        1.015535714285714,
+        1.02390873015873,
+        26.75,
+        1.0282142857142855,
+        1.01640873015873,
+        20.95277777777778,
+        0.934642857142857,
+        0.9222222222222222,
+        18.211111111111105,
+        0.8828571428571428,
+        0.8635912698412697
+      ],
+      "scale": [
+        14.03109311757548,
+        0.7352159156343399,
+        0.6894920334707114,
+        11.319647237447237,
+        0.6497388604160087,
+        0.6198827709390744,
+        9.085979482045296,
+        0.490824093557281,
+        0.47519797362209215,
+        9.96414250211573,
+        0.5124603020961621,
+        0.500069925744681
+      ],
+      "coefficient": [
+        0.20578587515265245,
+        0.011432548619591802,
+        0.011432548619591802,
+        0.20578587515265245,
+        0.011432548619591802,
+        0.011432548619591802,
+        0.20578587515265245,
+        0.011432548619591802,
+        0.011432548619591802,
+        0.20578587515265245,
+        0.011432548619591802,
+        0.011432548619591802
+      ],
+      "intercept": 0.012673987489957213,
+      "feature_weights": [
+        0.225,
+        0.0125,
+        0.0125,
+        0.225,
+        0.0125,
+        0.0125,
+        0.225,
+        0.0125,
+        0.0125,
+        0.225,
+        0.0125,
+        0.0125
+      ],
+      "channel_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "within_channel_weights": [
+        0.9,
+        0.05,
+        0.05
+      ]
+    }
+  },
+  "validation": {
+    "method": "five-fold blocked validation of repeated recordings",
+    "independent_fruit_count": 2,
+    "scope": "Each class contains repeated measurements of one apple.",
+    "correct": 17,
+    "total": 20,
+    "counts": {
+      "fresh_correct": 9,
+      "fresh_as_oxidized": 1,
+      "oxidized_correct": 8,
+      "oxidized_as_fresh": 2
+    },
+    "predictions": [
+      {
+        "file": "新鲜苹果_1/1.csv",
+        "fold": 1,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.293
+      },
+      {
+        "file": "新鲜苹果_1/2.csv",
+        "fold": 1,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.1908
+      },
+      {
+        "file": "氧化苹果_1/1.csv",
+        "fold": 1,
+        "expected": "oxidized",
+        "predicted": "fresh",
+        "score": 0.4194
+      },
+      {
+        "file": "氧化苹果_1/2.csv",
+        "fold": 1,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.9043
+      },
+      {
+        "file": "新鲜苹果_1/3.csv",
+        "fold": 2,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.4786
+      },
+      {
+        "file": "新鲜苹果_1/4.csv",
+        "fold": 2,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.434
+      },
+      {
+        "file": "氧化苹果_1/3.csv",
+        "fold": 2,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.6593
+      },
+      {
+        "file": "氧化苹果_1/4.csv",
+        "fold": 2,
+        "expected": "oxidized",
+        "predicted": "fresh",
+        "score": 0.4368
+      },
+      {
+        "file": "新鲜苹果_1/5.csv",
+        "fold": 3,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.2088
+      },
+      {
+        "file": "新鲜苹果_1/6.csv",
+        "fold": 3,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.4669
+      },
+      {
+        "file": "氧化苹果_1/5.csv",
+        "fold": 3,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.5745
+      },
+      {
+        "file": "氧化苹果_1/6.csv",
+        "fold": 3,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.6931
+      },
+      {
+        "file": "新鲜苹果_1/7.csv",
+        "fold": 4,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.3807
+      },
+      {
+        "file": "新鲜苹果_1/8.csv",
+        "fold": 4,
+        "expected": "fresh",
+        "predicted": "oxidized",
+        "score": 0.5506
+      },
+      {
+        "file": "氧化苹果_1/7.csv",
+        "fold": 4,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.7322
+      },
+      {
+        "file": "氧化苹果_1/8.csv",
+        "fold": 4,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.8055
+      },
+      {
+        "file": "新鲜苹果_1/9.csv",
+        "fold": 5,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.3095
+      },
+      {
+        "file": "新鲜苹果_1/10.csv",
+        "fold": 5,
+        "expected": "fresh",
+        "predicted": "fresh",
+        "score": 0.338
+      },
+      {
+        "file": "氧化苹果_1/9.csv",
+        "fold": 5,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.5465
+      },
+      {
+        "file": "氧化苹果_1/10.csv",
+        "fold": 5,
+        "expected": "oxidized",
+        "predicted": "oxidized",
+        "score": 0.5911
+      }
+    ]
+  },
+  "training_sources": [
+    {
+      "file": "新鲜苹果_1/1.csv",
+      "sha256": "0fc4dbacac9cea28fa2242a9f0424f77ed2b5840b9080a01e4c0da16e002789a"
+    },
+    {
+      "file": "新鲜苹果_1/2.csv",
+      "sha256": "60da5c4c6b35f6a712d219f4369b5f64c0de89931e3ea671de5ee57fa9c1968f"
+    },
+    {
+      "file": "新鲜苹果_1/3.csv",
+      "sha256": "f2f0575a7fb24f674796966cf4820e6c442ded27cf084af2fb516bfd198ef492"
+    },
+    {
+      "file": "新鲜苹果_1/4.csv",
+      "sha256": "6fe8db18793d43f0d8015cfd8eec91e3034c44976c5dcebeac8ec6a1be8a63b9"
+    },
+    {
+      "file": "新鲜苹果_1/5.csv",
+      "sha256": "c821cc76dfc6b47a6f3da5dd58adffe5d693d5586993eadaabdd510cac48075f"
+    },
+    {
+      "file": "新鲜苹果_1/6.csv",
+      "sha256": "0f7d8b07259c335259075f88562e16508518c0b78966aad7c90c213b6f8cf74d"
+    },
+    {
+      "file": "新鲜苹果_1/7.csv",
+      "sha256": "797f7824b2165fc48511099b75494822b8df884d2b035e61ce64fff5fe641e4e"
+    },
+    {
+      "file": "新鲜苹果_1/8.csv",
+      "sha256": "7b73682bb154233965cf0dcee4c50009450a4fabcc7adc26446cfc395cab54e0"
+    },
+    {
+      "file": "新鲜苹果_1/9.csv",
+      "sha256": "dd4b8e09be216bb798d683df7d4e92a36f699f3d746178311d2feda37fcb7e14"
+    },
+    {
+      "file": "新鲜苹果_1/10.csv",
+      "sha256": "da157b67232be8ebf724c4bee3edddbd3505f049875851c939f75ca820e873ae"
+    },
+    {
+      "file": "氧化苹果_1/1.csv",
+      "sha256": "8f84ff5b520f34588236c08d5d8424567e0e30720b4385dd150b89d4266e9b36"
+    },
+    {
+      "file": "氧化苹果_1/2.csv",
+      "sha256": "e64a1b3d1c8d3906eca04224f143324cf192e9e1b12475d5bd3464981dc2c3f0"
+    },
+    {
+      "file": "氧化苹果_1/3.csv",
+      "sha256": "18466e434385a80609a679f751020024d777f00a61c31d4111cd1d87a4de8437"
+    },
+    {
+      "file": "氧化苹果_1/4.csv",
+      "sha256": "9a7ebcdb3fae61908695be5bfdd2b02ecf5187c27878bcc42506cc460dc75b71"
+    },
+    {
+      "file": "氧化苹果_1/5.csv",
+      "sha256": "82a41eb683569b678c3befcc263eef4921c9d65454f493b7b59075319389a53c"
+    },
+    {
+      "file": "氧化苹果_1/6.csv",
+      "sha256": "beae6f66a558d02c7412a369c9d9ab7427d1abf2f5d942911f46062c90977f8a"
+    },
+    {
+      "file": "氧化苹果_1/7.csv",
+      "sha256": "967bf5d51a8131d35ae819aead9262f5fbdb4a9df54f02e4222b96373a95c12c"
+    },
+    {
+      "file": "氧化苹果_1/8.csv",
+      "sha256": "b3b13506e484d08f6785f44cd3d4a98d74e6acae62f94308c67ccfd25d46df44"
+    },
+    {
+      "file": "氧化苹果_1/9.csv",
+      "sha256": "f2ca4cafa1b3f90cf7a23cc14cfdc2c6083fb5dd6f2e49e1319fcbf907bd9bb8"
+    },
+    {
+      "file": "氧化苹果_1/10.csv",
+      "sha256": "4daa2d4920ebb3a64b692d464fbb85bad24a97c175c0264bc11e12ec9ce88af1"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+../Core/Src/oled_view.c:59:23:FindGlyph	24	static
+../Core/Src/oled_view.c:68:6:OledView_FormatLines	120	static
+../Core/Src/oled_view.c:117:6:OledView_Render	32	static

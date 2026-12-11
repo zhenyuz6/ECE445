@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "default_variant": "multichannel",
+  "preprocessing": {
+    "baseline_points": 8,
+    "search_points": 30,
+    "minimum_rise_mv": 10,
+    "mad_multiplier": 5,
+    "consecutive_points": 3,
+    "response_points": 30,
+    "slope_points": 15,
+    "filter": {
+      "hampel_radius": 3,
+      "hampel_sigma": 3,
+      "minimum_spike_mv": 12,
+      "smooth_radius": 2
+    }
+  },
+  "grade_thresholds": {
+    "fresh_below": 0.225,
+    "suspect_at_or_above": 0.55
+  },
+  "l2": 0.25,
+  "variants": {
+    "multichannel": {
+      "features": [
+        "ch0_filtered_peak_mv",
+        "ch0_slope_mv_per_sample",
+        "ch0_filtered_slope_mv_per_sample",
+        "ch1_filtered_peak_mv",
+        "ch1_slope_mv_per_sample",
+        "ch1_filtered_slope_mv_per_sample",
+        "ch2_filtered_peak_mv",
+        "ch2_slope_mv_per_sample",
+        "ch2_filtered_slope_mv_per_sample"
+      ],
+      "center": [
+        108.1677469135803,
+        2.786726190476191,
+        2.891342592592593,
+        65.84922839506174,
+        1.9917658730158736,
+        2.0810331238977073,
+        56.37746913580251,
+        1.8709623015873023,
+        1.9084887566137574
+      ],
+      "scale": [
+        49.1230443004437,
+        2.770484052329487,
+        2.694807491899879,
+        24.304726534460613,
+        1.4994110993090057,
+        1.4911065784531534,
+        22.254230187126502,
+        1.4239333297409273,
+        1.3924239965380494
+      ],
+      "coefficient": [
+        0.4854327646525012,
+        0.02696848692513896,
+        0.02696848692513896,
+        0.06067909558156265,
+        0.00337106086564237,
+        0.00337106086564237,
+        0.06067909558156265,
+        0.00337106086564237,
+        0.00337106086564237
+      ],
+      "intercept": 0.016107971326203025,
+      "feature_weights": [
+        0.7200000000000001,
+        0.04000000000000001,
+        0.04000000000000001,
+        0.09000000000000001,
+        0.005000000000000001,
+        0.005000000000000001,
+        0.09000000000000001,
+        0.005000000000000001,
+        0.005000000000000001
+      ],
+      "channel_weights": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "within_channel_weights": [
+        0.9,
+        0.05,
+        0.05
+      ]
+    },
+    "weighted": {
+      "features": [
+        "ch0_filtered_peak_mv",
+        "ch0_slope_mv_per_sample",
+        "ch0_filtered_slope_mv_per_sample"
+      ],
+      "center": [
+        108.1677469135803,
+        2.786726190476191,
+        2.891342592592593
+      ],
+      "scale": [
+        49.1230443004437,
+        2.770484052329487,
+        2.694807491899879
+      ],
+      "coefficient": [
+        0.5822624585340166,
+        0.03234791436300092,
+        0.03234791436300092
+      ],
+      "intercept": 0.01569317512156375,
+      "feature_weights": [
+        0.9,
+        0.05,
+        0.05
+      ]
+    },
+    "peak": {
+      "features": [
+        "ch0_p95_mv"
+      ],
+      "center": [
+        105.3240277777778
+      ],
+      "scale": [
+        47.52778806070899
+      ],
+      "coefficient": [
+        0.6125538821699323
+      ],
+      "intercept": 0.015710574836829964
+    },
+    "mean": {
+      "features": [
+        "ch0_mean_mv"
+      ],
+      "center": [
+        75.11611111111111
+      ],
+      "scale": [
+        32.76307786665192
+      ],
+      "coefficient": [
+        0.5873875894218281
+      ],
+      "intercept": 0.015954582222872975
+    },
+    "curve": {
+      "features": [
+        "ch0_mean_mv",
+        "ch0_p95_mv",
+        "ch0_slope_mv_per_sample"
+      ],
+      "center": [
+        75.11611111111114,
+        105.3240277777778,
+        2.786726190476191
+      ],
+      "scale": [
+        32.76307786665192,
+        47.52778806070899,
+        2.770484052329487
+      ],
+      "coefficient": [
+        0.40938858686326696,
+        0.45532369782657267,
+        0.009877322768250677
+      ],
+      "intercept": 0.03856644332116065
+    }
+  },
+  "validation": {
+    "multichannel": {
+      "groups": 5,
+      "counts": {
+        "true_rotten": 19,
+        "missed_rotten": 4,
+        "true_non_rotten": 18,
+        "false_alarms": 3
+      },
+      "sessions": {
+        "新鲜香蕉_1": {
+          "correct": 12,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 15,
+            "suspect_rotten": 0
+          }
+        },
+        "青香蕉——1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "正常——香蕉1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "腐烂  _香蕉1": {
+          "correct": 2,
+          "total": 5,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 2
+          }
+        },
+        "腐烂香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 0,
+            "suspect_rotten": 15
+          }
+        },
+        "腐烂——香蕉2": {
+          "correct": 2,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 2,
+            "suspect_rotten": 1
+          }
+        }
+      }
+    },
+    "weighted": {
+      "groups": 5,
+      "counts": {
+        "true_rotten": 19,
+        "missed_rotten": 4,
+        "true_non_rotten": 21,
+        "false_alarms": 0
+      },
+      "sessions": {
+        "新鲜香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 15,
+            "suspect_rotten": 0
+          }
+        },
+        "青香蕉——1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "正常——香蕉1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "腐烂  _香蕉1": {
+          "correct": 2,
+          "total": 5,
+          "grades": {
+            "fresh": 0,
+            "normal": 4,
+            "suspect_rotten": 1
+          }
+        },
+        "腐烂香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 0,
+            "suspect_rotten": 15
+          }
+        },
+        "腐烂——香蕉2": {
+          "correct": 2,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 2,
+            "suspect_rotten": 1
+          }
+        }
+      }
+    },
+    "peak": {
+      "groups": 5,
+      "counts": {
+        "true_rotten": 19,
+        "missed_rotten": 4,
+        "true_non_rotten": 21,
+        "false_alarms": 0
+      },
+      "sessions": {
+        "新鲜香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 15,
+            "suspect_rotten": 0
+          }
+        },
+        "青香蕉——1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "正常——香蕉1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "腐烂  _香蕉1": {
+          "correct": 2,
+          "total": 5,
+          "grades": {
+            "fresh": 0,
+            "normal": 4,
+            "suspect_rotten": 1
+          }
+        },
+        "腐烂香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 0,
+            "suspect_rotten": 15
+          }
+        },
+        "腐烂——香蕉2": {
+          "correct": 2,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 2,
+            "suspect_rotten": 1
+          }
+        }
+      }
+    },
+    "mean": {
+      "groups": 5,
+      "counts": {
+        "true_rotten": 18,
+        "missed_rotten": 5,
+        "true_non_rotten": 16,
+        "false_alarms": 5
+      },
+      "sessions": {
+        "新鲜香蕉_1": {
+          "correct": 11,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 14,
+            "suspect_rotten": 1
+          }
+        },
+        "青香蕉——1": {
+          "correct": 2,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "正常——香蕉1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "腐烂  _香蕉1": {
+          "correct": 2,
+          "total": 5,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 2
+          }
+        },
+        "腐烂香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 1,
+            "suspect_rotten": 14
+          }
+        },
+        "腐烂——香蕉2": {
+          "correct": 1,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 2,
+            "suspect_rotten": 1
+          }
+        }
+      }
+    },
+    "curve": {
+      "groups": 5,
+      "counts": {
+        "true_rotten": 19,
+        "missed_rotten": 4,
+        "true_non_rotten": 18,
+        "false_alarms": 3
+      },
+      "sessions": {
+        "新鲜香蕉_1": {
+          "correct": 13,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 15,
+            "suspect_rotten": 0
+          }
+        },
+        "青香蕉——1": {
+          "correct": 2,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "正常——香蕉1": {
+          "correct": 3,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 3,
+            "suspect_rotten": 0
+          }
+        },
+        "腐烂  _香蕉1": {
+          "correct": 2,
+          "total": 5,
+          "grades": {
+            "fresh": 2,
+            "normal": 1,
+            "suspect_rotten": 2
+          }
+        },
+        "腐烂香蕉_1": {
+          "correct": 15,
+          "total": 15,
+          "grades": {
+            "fresh": 0,
+            "normal": 0,
+            "suspect_rotten": 15
+          }
+        },
+        "腐烂——香蕉2": {
+          "correct": 2,
+          "total": 3,
+          "grades": {
+            "fresh": 0,
+            "normal": 2,
+            "suspect_rotten": 1
+          }
+        }
+      }
+    }
+  }
+}

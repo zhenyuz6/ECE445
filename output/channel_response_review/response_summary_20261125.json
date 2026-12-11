@@ -1,0 +1,365 @@
+{
+  "metric": "smoothed response peak above each recording's own baseline",
+  "units": "mV",
+  "aggregation": "median across recordings; min/max describe recordings, not uncertainty intervals",
+  "groups": [
+    {
+      "fruit": "banana",
+      "label": "fresh",
+      "recording_count": 15,
+      "session": "新鲜香蕉_1",
+      "dominant_channel_by_median_peak": "CH0",
+      "peak_increment_mv_median": [
+        95.667,
+        82.0,
+        63.833
+      ],
+      "peak_increment_mv_min_max": [
+        [
+          54.722,
+          109.111
+        ],
+        [
+          45.889,
+          91.278
+        ],
+        [
+          41.889,
+          86.722
+        ]
+      ]
+    },
+    {
+      "fruit": "banana",
+      "label": "rotten",
+      "recording_count": 15,
+      "session": "腐烂香蕉_1",
+      "dominant_channel_by_median_peak": "CH0",
+      "peak_increment_mv_median": [
+        221.167,
+        135.667,
+        109.389
+      ],
+      "peak_increment_mv_min_max": [
+        [
+          147.611,
+          302.444
+        ],
+        [
+          98.556,
+          165.333
+        ],
+        [
+          72.111,
+          131.778
+        ]
+      ]
+    },
+    {
+      "fruit": "apple",
+      "label": "fresh",
+      "recording_count": 10,
+      "session": "新鲜苹果_1",
+      "dominant_channel_by_median_peak": "CH0",
+      "peak_increment_mv_median": [
+        17.917,
+        17.028,
+        13.528,
+        10.472
+      ],
+      "peak_increment_mv_min_max": [
+        [
+          7.444,
+          30.222
+        ],
+        [
+          7.556,
+          32.556
+        ],
+        [
+          6.389,
+          27.0
+        ],
+        [
+          6.389,
+          39.111
+        ]
+      ]
+    },
+    {
+      "fruit": "apple",
+      "label": "oxidized",
+      "recording_count": 10,
+      "session": "氧化苹果_1",
+      "dominant_channel_by_median_peak": "CH0",
+      "peak_increment_mv_median": [
+        41.583,
+        33.028,
+        27.528,
+        21.167
+      ],
+      "peak_increment_mv_min_max": [
+        [
+          23.167,
+          58.167
+        ],
+        [
+          21.222,
+          50.444
+        ],
+        [
+          17.889,
+          43.889
+        ],
+        [
+          10.222,
+          43.444
+        ]
+      ]
+    }
+  ],
+  "preprocessing": {
+    "banana": {
+      "baseline_points": 8,
+      "search_points": 30,
+      "minimum_rise_mv": 10,
+      "mad_multiplier": 5,
+      "consecutive_points": 3,
+      "response_points": 30,
+      "slope_points": 15,
+      "filter": {
+        "hampel_radius": 3,
+        "hampel_sigma": 3,
+        "minimum_spike_mv": 12,
+        "smooth_radius": 2,
+        "median_radius": 6
+      },
+      "settle_points": 10
+    },
+    "apple": {
+      "baseline_points": 8,
+      "search_points": 30,
+      "minimum_rise_mv": 10,
+      "mad_multiplier": 5,
+      "consecutive_points": 3,
+      "response_points": 30,
+      "slope_points": 15,
+      "filter": {
+        "hampel_radius": 3,
+        "hampel_sigma": 3,
+        "minimum_spike_mv": 12,
+        "smooth_radius": 2
+      },
+      "exposure_start_index": 10
+    }
+  },
+  "notes": [
+    "Uses the current classifier's feature windows.",
+    "Banana CH3 is excluded from comparison because its legacy training values included artificial random gain.",
+    "Apple groups each contain repeated recordings from one apple.",
+    "These are measured response magnitudes, not feature importance or fixed classification thresholds.",
+    "Peak ranges overlap; the model also uses slope features."
+  ],
+  "sources": [
+    {
+      "file": "output/banana_training/新鲜香蕉_1/1.csv",
+      "sha256": "c69ba3ab9f87199eba5092e6f538aceb91026ea35633065f464fc965a66b6f56"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/10.csv",
+      "sha256": "d287087efe47d7303a027242f8be05dbe12120bec86dfc56c0bcda2651b8fbc2"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/11.csv",
+      "sha256": "d2ea36a5ce90771d0d91f650b8ee682970d27977d5e54ec34fc73e22e28b4993"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/12.csv",
+      "sha256": "55dff27839480be5f2e60bd433a39b69b75a140a96f94f4408710573f9e385f9"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/13.csv",
+      "sha256": "5ec700f40b7b2e2851867aebb7edbbfda61b7d97b50c73f76859bb1a828e59ef"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/14.csv",
+      "sha256": "5f0fc8fb4a31381c4369d1469a6410664a6ae25d83a5ba17f375d5e225371b8b"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/15.csv",
+      "sha256": "c74a9dc8b421faee909e101a0b15629a8cc1e519e1d9d4b0d84b2793e2fff438"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/2.csv",
+      "sha256": "413403aa7be2a660540ba5ceeda9c9864c6b819e959595f36ec824ee7922e3a6"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/3.csv",
+      "sha256": "fddcde1423a4d9da0e736ccf091ab5a7d92e19c6c57bc62a18c3c980d6126820"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/4.csv",
+      "sha256": "ba45053733596704b5864e1fa2d38d6c2e182cbcc37a5548cd61b534b8ca2300"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/5.csv",
+      "sha256": "0af5a781c3b2106126ee171d54625d06d16057a4d4ed9495ef118c1bc92cc501"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/6.csv",
+      "sha256": "3d640e3b8250d5179ecc60e32ff92727e9921f97e10b4b6a4a06cba904511839"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/7.csv",
+      "sha256": "0f2cd83d949119d29bfae1c8a96d7be36a1e1655a884043911db4672ccedce50"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/8.csv",
+      "sha256": "741cbd8b12e57b54829318779bdd31bcd9a48a9167e803adcd631760f73acb5d"
+    },
+    {
+      "file": "output/banana_training/新鲜香蕉_1/9.csv",
+      "sha256": "f7ed5bc0fe239e30b3072ef92d92bec1bda6411ff6bc9974b44c91ecfa545a4a"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/1.csv",
+      "sha256": "158594b64f72f69fa4d476f9ae473269408bf792151d4a7b6e1672d8be12a322"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/10.csv",
+      "sha256": "79207dee99b8ecddec542cc1031293233732fe17770499696f00ac3621b76c85"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/11.csv",
+      "sha256": "9e83f1975b255552ed6952f444fb6b7164f91f12aee001f9237e13cce78b2cd8"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/12.csv",
+      "sha256": "0ffd7765482ebff38b281147a5756e64e000de77b29a9d13ec1c9d986d54b08b"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/13.csv",
+      "sha256": "13ad152a261912f83e969fd18c9acf3063042c77743fc5bd9f3ff70fc6ef64c7"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/14.csv",
+      "sha256": "25985848ba6fb0b3df665b5ac6dd83047b465ccedd2c08ba8b1b8a4875494704"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/15.csv",
+      "sha256": "41a336898de0d93b702d93d29d266583e5a7e919b9f5f2ad2c91ba631e8db0e0"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/2.csv",
+      "sha256": "4bc9ee3130cd633bdc4ad5c9d6d230bbb25edcc9d02c2dc73eb4f7952a179e02"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/3.csv",
+      "sha256": "490bbec0ab7ed4c975bc95511b1cfc2fdcd3d56949e455da48a667112a99d176"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/4.csv",
+      "sha256": "82d9b9906a77007c6e8bee19d5d91686f4cdec9efffdfec2efafc134f8eeb488"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/5.csv",
+      "sha256": "4369a50e72e605e44ff53b6da36a643fda1f2e1dd19433548ab1952bdbf5617e"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/6.csv",
+      "sha256": "c09e4c18505597045bb24f6a671808abbef718bcf30e6b93d9c11b6e2c53773a"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/7.csv",
+      "sha256": "f72ed82aa6c19c36758ec909410ad141fc2161b3ce499e808ae25b7ca40236bc"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/8.csv",
+      "sha256": "f02e6bac8936b5d5c101882016a44e66e514ba93112eea6317d9c795027fb180"
+    },
+    {
+      "file": "output/banana_training/腐烂香蕉_1/9.csv",
+      "sha256": "929e8b46b2350c28bacbc32ea3d47c1f66d830afa1b71f9ce2a04e1b1a2dc148"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/1.csv",
+      "sha256": "0fc4dbacac9cea28fa2242a9f0424f77ed2b5840b9080a01e4c0da16e002789a"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/10.csv",
+      "sha256": "da157b67232be8ebf724c4bee3edddbd3505f049875851c939f75ca820e873ae"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/2.csv",
+      "sha256": "60da5c4c6b35f6a712d219f4369b5f64c0de89931e3ea671de5ee57fa9c1968f"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/3.csv",
+      "sha256": "f2f0575a7fb24f674796966cf4820e6c442ded27cf084af2fb516bfd198ef492"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/4.csv",
+      "sha256": "6fe8db18793d43f0d8015cfd8eec91e3034c44976c5dcebeac8ec6a1be8a63b9"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/5.csv",
+      "sha256": "c821cc76dfc6b47a6f3da5dd58adffe5d693d5586993eadaabdd510cac48075f"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/6.csv",
+      "sha256": "0f7d8b07259c335259075f88562e16508518c0b78966aad7c90c213b6f8cf74d"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/7.csv",
+      "sha256": "797f7824b2165fc48511099b75494822b8df884d2b035e61ce64fff5fe641e4e"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/8.csv",
+      "sha256": "7b73682bb154233965cf0dcee4c50009450a4fabcc7adc26446cfc395cab54e0"
+    },
+    {
+      "file": "output/apple_training/新鲜苹果_1/9.csv",
+      "sha256": "dd4b8e09be216bb798d683df7d4e92a36f699f3d746178311d2feda37fcb7e14"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/1.csv",
+      "sha256": "8f84ff5b520f34588236c08d5d8424567e0e30720b4385dd150b89d4266e9b36"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/10.csv",
+      "sha256": "4daa2d4920ebb3a64b692d464fbb85bad24a97c175c0264bc11e12ec9ce88af1"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/2.csv",
+      "sha256": "e64a1b3d1c8d3906eca04224f143324cf192e9e1b12475d5bd3464981dc2c3f0"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/3.csv",
+      "sha256": "18466e434385a80609a679f751020024d777f00a61c31d4111cd1d87a4de8437"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/4.csv",
+      "sha256": "9a7ebcdb3fae61908695be5bfdd2b02ecf5187c27878bcc42506cc460dc75b71"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/5.csv",
+      "sha256": "82a41eb683569b678c3befcc263eef4921c9d65454f493b7b59075319389a53c"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/6.csv",
+      "sha256": "beae6f66a558d02c7412a369c9d9ab7427d1abf2f5d942911f46062c90977f8a"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/7.csv",
+      "sha256": "967bf5d51a8131d35ae819aead9262f5fbdb4a9df54f02e4222b96373a95c12c"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/8.csv",
+      "sha256": "b3b13506e484d08f6785f44cd3d4a98d74e6acae62f94308c67ccfd25d46df44"
+    },
+    {
+      "file": "output/apple_training/氧化苹果_1/9.csv",
+      "sha256": "f2ca4cafa1b3f90cf7a23cc14cfdc2c6083fb5dd6f2e49e1319fcbf907bd9bb8"
+    }
+  ]
+}

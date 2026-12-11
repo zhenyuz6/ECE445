@@ -1,0 +1,22 @@
+[
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\model.json",
+    "Hash": "1527192D21BE83C4397303A907982857C12FA99E1E8CC81E33C0155138E1D5FB"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\pear_model.json",
+    "Hash": "0AE93EEC88753AEDF71BCCD1CC061D1B06F913B15373A22D4E65F3D27E4E2325"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\banana_classifier.py",
+    "Hash": "6F534C59123C4AD1A73EA842FFC9ACC56DE75EAF6E0E76C03759ECB4E73B71B5"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_detector\\banana_detector.exe",
+    "Hash": "B9F452CE96DDA4EC141FBAAFD10974E4E534ACD3ED98316D3124B427DA361078"
+  },
+  {
+    "Path": "D:\\STM32CubeIDE_1.19.0\\final\\output\\apple_detection\\apple_20261202_144149_9c89dc1e.csv",
+    "Hash": "6F64D9FE8F19BE06A308ED9A5FC55A7BE20CF99871BBB28C22B229ED47B841D0"
+  }
+]

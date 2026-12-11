@@ -1,0 +1,7 @@
+Opened COM3 at 115200 baud, 8N1, flow=none.
+Receive only: no commands sent; no MCU reset or firmware download.
+ADC order: MQ-3B, MQ135, MQ136, MQ138. Expected output: about 1 line/second.
+Press Ctrl+C to stop.
+Appending original UART bytes to .\logs\uart_rxd_disconnected_20261106_ce702212.bin
+Waiting: no UART bytes for 5s. Total bytes=0, sensor rows=0.
+Stopped. Received bytes=0, lines=0, sensor rows=0.

@@ -1,0 +1,41 @@
+{
+  "source_csv": "D:\\STM32CubeIDE_1.19.0\\final\\output\\banana_detection\\banana_20261120_130511_d3b0c177.csv",
+  "source_sha256": "0cfd24af165cdf923be1f652f3b6bab248c121c47f2558c46411b7f90447ac11",
+  "model_json": "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\model.json",
+  "model_sha256": "1527192d21be83c4397303a907982857c12fa99e1e8cc81e33c0155138e1d5fb",
+  "recording_samples": 71,
+  "baseline_mv": 984.5,
+  "response_start_sample": 13,
+  "analysis_start_sample": 23,
+  "analysis_last_sample": 52,
+  "excluded_samples": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "marker_times_s": [
+    12.009,
+    22.009
+  ],
+  "raw_peak_increment_mv": 68.5,
+  "smoothed_peak_increment_mv": 40.5,
+  "model_grade": "fresh",
+  "model_score": 0.3136,
+  "method": "Existing Hampel filter, 13-point median, 5-point triangular smoothing; skip the first 10 response samples. No fitted parameters or original measurements were changed.",
+  "protected_hashes": {
+    "D:\\STM32CubeIDE_1.19.0\\final\\output\\banana_detection\\banana_20261120_130511_d3b0c177.csv": "0cfd24af165cdf923be1f652f3b6bab248c121c47f2558c46411b7f90447ac11",
+    "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\model.json": "1527192d21be83c4397303a907982857c12fa99e1e8cc81e33c0155138e1d5fb",
+    "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\apple_model.json": "115aad7c9153180a2f821ade02222ae113ce34a4ce77c4f1c77ee7e7a67c59bf",
+    "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\pear_model.json": "0ae93eec88753aedf71bccd1cc061d1b06f913b15373a22d4e65f3d27e4e2325",
+    "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_classifier\\banana_classifier.py": "edbf636710bb1aeb0a920912c37fe85892d02e4e17c51fe18add076b777a07f0",
+    "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_detector\\DetectorForm.cs": "0fe91c11dcca4aa599586b65d937cf70f410de3bb314775514afdf2f3884a476",
+    "D:\\STM32CubeIDE_1.19.0\\final\\tools\\banana_detector\\banana_detector.exe": "9c6826cdf5b3b984cffe74497c800fa03ee79afa30f36bfad339fd4b5b5bf4d2"
+  }
+}

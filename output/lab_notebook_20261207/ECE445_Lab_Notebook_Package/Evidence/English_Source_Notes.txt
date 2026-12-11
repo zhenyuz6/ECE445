@@ -1,0 +1,35 @@
+ENGLISH SOURCE NOTES
+Prepared 2026-12-07 from retained records. These are English summaries, not newly performed hardware tests.
+
+L02. Sensor and heater board checks, 2026-10-29 and 2026-11-01
+The saved sensor-monitor note reports a verified download, advancing ADC/SHT31 counters, RAW approximately [125,0,0,0], voltages approximately [100,0,0,0] mV, VDDA 3285 mV, temperature 25.55 C, and humidity 39.83% RH. Only the first gas sensor was installed at that point. The first-heater note reports heater mask 1 and zero recorded sampling errors. The three-heater extension built successfully on November 1; its own note says ST-Link was not detected for a new download during that check.
+Original sources: logs/sensor_monitor_hardware_check.md, logs/mq3b_heater_hardware_check.md, logs/heaters_1_2_3_validation.md.
+
+L06. UART/driver audit, 2026-11-01
+The saved audit identified a CP210x device on COM3 and matching 115200/8N1 settings with no flow control. The board Flash matched the built firmware. Registers showed the configured USART1 path and a running application. Physical TX reception still failed, so the software/driver review did not by itself prove a good pin waveform.
+Original source: logs/uart_driver_firmware_audit_20261101.md.
+
+L08. Reader verification, 2026-11-01
+The C++ reader compiled and passed protocol tests. It opened COM3 but received zero bytes during the initial test. Later read-only ST-Link checks found increasing uptime and valid sensor states, while UART tests still returned no valid rows.
+Original source: tools/uart_reader/verification.md.
+
+L11. Reset/startup follow-up, supplied 2026-12-07
+The user clarified that the abnormal reset voltage and intermittent standalone startup recovered spontaneously after about one day, without a dedicated repair. Temperature or static effects were suggested possibilities; neither cause was verified. The inferred recovery date around 2026-11-02 is approximate.
+
+L12. Progress report verification, 2026-11-01
+The retained validation reports 11 pages, 10 references, 3 figures, and 4 tables. Simulation was planned rather than completed at that point.
+Original source: logs/ipr_report_validation_20261101.json.
+
+L13. Garbled UART capture review, 2026-11-06
+The saved analysis records 70,352 bytes and zero valid sensor rows, including after the tested byte transformations. The log comparison L14/L15 records BREAK with the signal connected, and no BREAK with RX disconnected.
+Original source: logs/uart_decode_analysis_20261106.json.
+
+L16. PCB route evidence, 2026-11-06
+The retained KiCad-derived figures identify PA9/U1 pin 30, J3-2, and the D3 protection branch. This is design connectivity evidence, not a physical solder-joint measurement.
+Original source: output/pcb_uart_d3_location/uart_tx_copper_geometry.json.
+
+L18. Collection and integration summary
+The collector and detector share a C++ COM reader and a C# decoder. The six-column collection CSV stores CH0-CH3 mV, temperature C, and humidity %RH. Detector recordings also store elapsed_s and mcu_ms. The fourth channel can be reconstructed from raw ADC and VDDA in the same packet. The collector supports start, pause, resume, finish, and conversion of historical LOG/BIN/CSV records. The detector saves a run before invoking Python inference.
+
+ARCHIVE NOTE
+Several early clipboard screenshot paths from the conversation no longer exist in the Windows temporary folder. They have not been recreated or presented as original images. Available retained logs and the images listed in Evidence_Index.csv provide the supporting material in this package. A UI test capture and a recorded-data replay are labeled as such.

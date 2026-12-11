@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "sessions": [
+    {
+      "directory": "正常苹果_20261202",
+      "group": "normal_session_20261202",
+      "label": "fresh",
+      "display_label": "正常／未氧化",
+      "label_basis": "user_assigned",
+      "specimen_identity": "unconfirmed",
+      "notes": "User explicitly assigned this recording to the normal, non-oxidized class. The original Acetone peak increment of about 25.1 mV refers to the earlier preprocessing window, not a universal cutoff.",
+      "recordings": [
+        {
+          "file": "1.csv",
+          "sha256": "6f64d9fe8f19be06a308ed9a5fc55a7be20cf99871bbb28c22b229ed47b841d0",
+          "source": "output/apple_detection/apple_20261202_144149_9c89dc1e.csv"
+        }
+      ]
+    }
+  ]
+}

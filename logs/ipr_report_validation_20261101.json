@@ -1,0 +1,15 @@
+{
+  "page_count": 11,
+  "all_references_cited": true,
+  "references": 10,
+  "figures": 3,
+  "tables": 4,
+  "page_size": "US Letter",
+  "margins": "1 inch",
+  "preliminary_numbering": "ii and iii",
+  "main_numbering": "1 through 8",
+  "simulation_status": "planned",
+  "fruit_classification_status": "pending training and evaluation",
+  "exact_25_word_spans_reused_from_team_pdf": 0,
+  "render_backend": "Native Office PDF export with canonical DOCX rasterizer and Poppler PNG review"
+}

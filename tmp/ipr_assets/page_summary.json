@@ -1,0 +1,134 @@
+[
+  {
+    "physical_page": 1,
+    "words": 40,
+    "first": [
+      "Compact Electronic Nose for Food",
+      "Identification and Freshness Monitoring"
+    ],
+    "last": [
+      "University of Illinois Urbana Champaign",
+      "Department of Electrical and Computer Engineering"
+    ]
+  },
+  {
+    "physical_page": 2,
+    "words": 178,
+    "first": [
+      "ii",
+      "Abstract"
+    ],
+    "last": [
+      "evidence, and remaining work. A more detailed circuit simulation is specified as planned work;",
+      "its results and fruit-classification performance are not claimed here."
+    ]
+  },
+  {
+    "physical_page": 3,
+    "words": 102,
+    "first": [
+      "iii",
+      "Contents"
+    ],
+    "last": [
+      "4.2 Ethical considerations ........................................................................................................7",
+      "References ....................................................................................................................................... 8"
+    ]
+  },
+  {
+    "physical_page": 4,
+    "words": 329,
+    "first": [
+      "1",
+      "1 Introduction"
+    ],
+    "last": [
+      "includes repeatable standalone startup, dependable experimental records, the planned simulation,",
+      "and fruit-data collection and training."
+    ]
+  },
+  {
+    "physical_page": 5,
+    "words": 349,
+    "first": [
+      "2",
+      "2 Individual Design Work"
+    ],
+    "last": [
+      "treated these connections as part of the system test setup: a working debugger is useful evidence,",
+      "but it does not establish that the board starts correctly without it."
+    ]
+  },
+  {
+    "physical_page": 6,
+    "words": 385,
+    "first": [
+      "3",
+      "2.3 Firmware configuration and sensor acquisition"
+    ],
+    "last": [
+      "adds an OLED signal connector and USB data capability; migrating and checking this revision",
+      "remains future work."
+    ]
+  },
+  {
+    "physical_page": 7,
+    "words": 361,
+    "first": [
+      "4",
+      "2.5 Calculations and simulation"
+    ],
+    "last": [
+      "checked separately. No simulated curves or error distributions are reported as completed results",
+      "in this draft."
+    ]
+  },
+  {
+    "physical_page": 8,
+    "words": 357,
+    "first": [
+      "5",
+      "3 Verification and Current Results"
+    ],
+    "last": [
+      "behavior with a simulated I2C interface. These tests check software behavior under supplied",
+      "inputs; they do not measure gas sensitivity or establish physical display reliability."
+    ]
+  },
+  {
+    "physical_page": 9,
+    "words": 393,
+    "first": [
+      "6",
+      "3.3 Standalone startup investigation"
+    ],
+    "last": [
+      "test results. Fruit-response curves, channel repeatability, and classifier accuracy remain",
+      "unmeasured."
+    ]
+  },
+  {
+    "physical_page": 10,
+    "words": 416,
+    "first": [
+      "7",
+      "4 Conclusion and Remaining Work"
+    ],
+    "last": [
+      "Reusing available components and development tools can reduce waste, while accurate reporting",
+      "of our remaining limitations helps the team make responsible design decisions."
+    ]
+  },
+  {
+    "physical_page": 11,
+    "words": 238,
+    "first": [
+      "8",
+      "References"
+    ],
+    "last": [
+      "[10] IEEE, \"IEEE Code of Ethics,\" reproduced by the IEEE Circuits and Systems Society. [Online]. Available:",
+      "https://ieee-cas.org/about/ieee-code-ethics. [Accessed: Nov. 1, 2026]."
+    ]
+  }
+]

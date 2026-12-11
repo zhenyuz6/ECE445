@@ -1,0 +1,7 @@
+../Core/Src/sensor_monitor.c:30:13:AdcFailed	1
+../Core/Src/sensor_monitor.c:39:13:ReadAdc	11
+../Core/Src/sensor_monitor.c:119:13:Sht31Failed	5
+../Core/Src/sensor_monitor.c:139:13:ReadSht31	6
+../Core/Src/sensor_monitor.c:193:6:SensorMonitor_Init	1
+../Core/Src/sensor_monitor.c:206:6:SensorMonitor_Task	3
+../Core/Src/sensor_monitor.c:224:6:SensorMonitor_ReportUart	4
